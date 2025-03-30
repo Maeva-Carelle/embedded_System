@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "OpenOCD",
+            "command": "openocd -f interface/cmsis-dap.cfg -f target/at91sam3ax_8x.cfg",
+            "type": "shell",
+            "args": [],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "bear --output .vscode/compile_commands.json --append -- make",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "clear": true
+            },
+            "group": "build"
+        },
+        {
+            "label": "Minicom",
+            "type": "shell",
+            "command": "minicom -D /dev/ttyACM0",
+            "problemMatcher": [],
+            "group": "build"
+        }
+    ]
+}
