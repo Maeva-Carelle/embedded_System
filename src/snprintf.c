@@ -171,8 +171,14 @@ static unsigned int stos(char *dest, unsigned int size, const char *value, unsig
     return offset + i;
 }
 
-unsigned int snprintf(char *str, unsigned int size, const char *restrict format, ...)
+unsigned int snprintf(char *str, unsigned int size, const char *restrict format, ...) 
 {
+    int d;
+    double f;
+    unsigned int u, i;
+    char c;
+    const char *s;
+
     if (!size)
     {
         return 0;
@@ -182,8 +188,7 @@ unsigned int snprintf(char *str, unsigned int size, const char *restrict format,
     va_list ap;
     va_start(ap, format);
 
-    unsigned int i = 0;
-    char c;
+    i = 0;
     while ((c = *format++) && i < size)
     {
         if (c == '%')
@@ -206,21 +211,21 @@ unsigned int snprintf(char *str, unsigned int size, const char *restrict format,
             switch (c)
             {
             case 'd':
-                int d = va_arg(ap, int);
+                d = va_arg(ap, int);
                 i += itos(str + i, size - i, d, width);
                 break;
             case 'u':
-                unsigned int u = va_arg(ap, unsigned int);
+                u = va_arg(ap, unsigned int);
                 i += utos(str + i, size - i, u, width);
                 break;
 #if SNPRINTF_DOUBLE
             case 'f':
-                double f = va_arg(ap, double);
+                f = va_arg(ap, double);
                 i += ftos(str + i, size - i, f, width, precision);
                 break;
 #endif
             case 's':
-                const char *s = va_arg(ap, const char *);
+                s = va_arg(ap, const char *);
                 i += stos(str + i, size - i, s, width);
                 break;
             }

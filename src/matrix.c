@@ -25,6 +25,7 @@ static unsigned char buffer[] = {[0 ... 16] = 0};
 static bool matrix_ready()
 {
     // TODO
+    return false;
 }
 
 static bool matrix_write(const unsigned char *buf, unsigned int n)
