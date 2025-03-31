@@ -1,7 +1,7 @@
 .DEFAULT_GOAL = all
 
 CC = arm-none-eabi-gcc
-CFLAGS += -g -Oz \
+CFLAGS += -g -O0 \
 		  -nostdlib \
 		  -ffunction-sections \
 		  -fdata-sections \
