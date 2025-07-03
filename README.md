@@ -34,6 +34,7 @@ git remote set-url origin <Link zu Ihrem Repository>
 ## Remote-Verbindung zum Auto
 Das Passwort wird im entsprechenden Praktikum bereitgestellt (bei beiden Verbindungen identisch).
 
-1. Mit dem WLAN-Hotspot verbinden (**SSID**: `escarpi5[Autofarbe]` z. B. `escarpi5orange`)
-2. Zwei SSH-Verbindungen aufbauen: `ssh escarpi5@10.42.0.1`
-3. Auf dem Fahrzeug entsprechende Skripte zum Starten von Minicom und OpenOCD ausführen: `./start_openocd_due.sh` und `./start_minicom.sh`
+1. Verbinden Sie den WLAN-Stick per USB mit dem Laborrechner. Ein entsprechender Stick kann bei der verantwortlichen Person für das Praktikum ausgeliehen werden.
+2. Mit dem WLAN-Hotspot verbinden (**SSID**: `escarpi5[Autofarbe]` z. B. `escarpi5orange`)
+3. Zwei SSH-Verbindungen aufbauen: `ssh escarpi5@10.42.0.1`
+4. Auf dem Fahrzeug entsprechende Skripte zum Starten von Minicom und OpenOCD ausführen: `./start_openocd_due.sh` und `./start_minicom.sh`
