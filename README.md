@@ -1,15 +1,35 @@
-# WS2025
+## WS2025
+
+## Getting Started
+Zunächst muss das Projekt-Repository geklont und anschließend in Visual Studio Code geöffnet werden:
 
 ```bash
 git clone https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/ws2025.git
 code ws2025
 ```
-# VSCode Tasks
+### VSCode Tasks 
+[Link zur Anleitung für VSCode Tasks](https://code.visualstudio.com/docs/debugtest/tasks)
+
 - **OpenOCD**: Startet automatisch. Muss neu gestartet werden, wenn die Verbindung zur Hardware unterbrochen wurde.
 - **Minicom**: Dient zur Kommunikation über die serielle Schnittstelle.
 
-# Remote-Verbindung zum Auto
+### Debugging
+Für das Debugging wird der GNU Debugger (gdb) verwendet.
+[Link zur Anleitung für VSCode Debugging](https://code.visualstudio.com/docs/debugtest/debugging)
+
+### Source Controll
+[Link zur Anleitung für VSCode SourceControl](https://code.visualstudio.com/docs/sourcecontrol/overview)
+
+Um dein eigenes Repository zu verknüpfen, kannst du das Remote-Repository wie folgt setzen:
+
+```bash
+git remote set-url origin <Link zu Ihrem Repository>
+```
+**Hinweis**: Ersetze `<Link zu Ihrem Repository>` durch die tatsächliche URL deines eigenen Git-Repos.
+
+## Remote-Verbindung zum Auto
 Das Passwort wird im entsprechenden Praktikum bereitgestellt (bei beiden Verbindungen identisch).
+
 1. Mit dem WLAN-Hotspot verbinden (**SSID**: `escarpi5[Autofarbe]` z. B. `escarpi5orange`)
 2. Zwei SSH-Verbindungen aufbauen: `ssh escarpi5@10.42.0.1`
 3. Auf dem Fahrzeug entsprechende Skripte zum Starten von Minicom und OpenOCD ausführen: `./start_openocd_due.sh` und `./start_minicom.sh`
