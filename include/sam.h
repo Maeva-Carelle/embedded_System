@@ -1,33 +1,6 @@
 #pragma once
 
-struct Hsmci // [High Speed MultiMedia Card Interface](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1076321)
-{
-    volatile unsigned int CR;            // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1078433)
-    volatile unsigned int MR;            // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1078631)
-    volatile unsigned int DTOR;          // [Data Timeout Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1079031)
-    volatile unsigned int SDCR;          // [SD/SDIO Card Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1079279)
-    volatile unsigned int ARGR;          // [Argument Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1079539)
-    volatile unsigned int CMDR;          // [Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1079721)
-    volatile unsigned int BLKR;          // [Block Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1080117)
-    volatile unsigned int CSTOR;         // [Completion Signal Timeout Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1080340)
-    const volatile unsigned int RSPR[4]; // [Response Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1080588)
-    const volatile unsigned int RDR;     // [Receive Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1080770)
-    volatile unsigned int TDR;           // [Transmit Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1080952)
-    const unsigned int _Reserved1[2];    // Reserve 8 bytes
-    const volatile unsigned int SR;      // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1081135)
-    volatile unsigned int IER;           // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1081441)
-    volatile unsigned int IDR;           // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1081674)
-    const volatile unsigned int IMR;     // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1081907)
-    volatile unsigned int DMA;           // [DMA Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1082142)
-    volatile unsigned int CFG;           // [Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1082984)
-    const unsigned int _Reserved2[35];   // Reserve 140 bytes
-    volatile unsigned int WPMR;          // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1083182)
-    const volatile unsigned int WPSR;    // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1083394)
-    const unsigned int _Reserved3[69];   // Reserve 276 bytes
-    volatile unsigned int FIFO[256];     // [FIFO Memory Aperture0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1083610)
-};
-
-#define HSMCI ((struct Hsmci *)0x40000000) // [High Speed MultiMedia Card Interface](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1076321)
+#include "cm3.h"
 
 #define HSMCI_CR      (*(volatile unsigned int *)0x40000000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1078433)
 #define HSMCI_MR      (*(volatile unsigned int *)0x40000004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G28.1078631)
@@ -521,33 +494,6 @@ struct Hsmci // [High Speed MultiMedia Card Interface](https://code.fbi.h-da.de/
 
 #define HSMCI_FIFO_DATA(value) (((value) & 0xFFFFFFFF) << 0) // Data to Read or Data to Write
 
-struct Ssc // [Synchronous Serial Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1083662)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1108750)
-    volatile unsigned int CMR;         // [Clock Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1108946)
-    const unsigned int _Reserved1[2];  // Reserve 8 bytes
-    volatile unsigned int RCMR;        // [Receive Clock Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1109130)
-    volatile unsigned int RFMR;        // [Receive Frame Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1109448)
-    volatile unsigned int TCMR;        // [Transmit Clock Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1109709)
-    volatile unsigned int TFMR;        // [Transmit Frame Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1110021)
-    const volatile unsigned int RHR;   // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1110284)
-    volatile unsigned int THR;         // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1110467)
-    const unsigned int _Reserved2[2];  // Reserve 8 bytes
-    const volatile unsigned int RSHR;  // [Receive Sync. Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1110650)
-    volatile unsigned int TSHR;        // [Transmit Sync. Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1110832)
-    volatile unsigned int RC0R;        // [Receive Compare 0 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1111014)
-    volatile unsigned int RC1R;        // [Receive Compare 1 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1111196)
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1111378)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1111603)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1111822)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1112041)
-    const unsigned int _Reserved3[37]; // Reserve 148 bytes
-    volatile unsigned int WPMR;        // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1148244)
-    const volatile unsigned int WPSR;  // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1148486)
-};
-
-#define SSC ((struct Ssc *)0x40004000) // [Synchronous Serial Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1083662)
-
 #define SSC_CR   (*(volatile unsigned int *)0x40004000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1108750)
 #define SSC_CMR  (*(volatile unsigned int *)0x40004004)       // [Clock Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1108946)
 #define SSC_RCMR (*(volatile unsigned int *)0x40004010)       // [Receive Clock Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G21.1109130)
@@ -703,25 +649,6 @@ struct Ssc // [Synchronous Serial Controller](https://code.fbi.h-da.de/eingebett
 #define SSC_WPMR_WPEN         0x00000001 // Write Protect Enable
 #define SSC_WPMR_WPKEY_PASSWD 0x53534300 // Writing any other value in this field aborts the write operation of the WPEN bit.Always reads as 0
 
-struct Spi0 // [Serial Peripheral Interface 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1103722)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136010)
-    volatile unsigned int MR;          // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136214)
-    const volatile unsigned int RDR;   // [Receive Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136463)
-    volatile unsigned int TDR;         // [Transmit Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136649)
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136850)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1137120)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1137315)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1137510)
-    const unsigned int _Reserved1[4];  // Reserve 16 bytes
-    volatile unsigned int CSR[4];      // [Chip Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1137706)
-    const unsigned int _Reserved2[40]; // Reserve 161 bytes
-    volatile unsigned int WPMR;        // [Write Protection Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1138052)
-    const volatile unsigned int WPSR;  // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1165614)
-};
-
-#define SPI0 ((struct Spi0 *)0x40008000) // [Serial Peripheral Interface 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1103722)
-
 #define SPI0_CR   (*(volatile unsigned int *)0x40008000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136010)
 #define SPI0_MR   (*(volatile unsigned int *)0x40008004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136214)
 #define SPI0_RDR  (*(const volatile unsigned int *)0x40008008) // [Receive Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G23.1136463)
@@ -813,60 +740,6 @@ struct Spi0 // [Serial Peripheral Interface 0](https://code.fbi.h-da.de/eingebet
 
 #define SPI0_WPSR_WPVS          0x00000001              // Write Protection Violation Status
 #define SPI0_WPSR_WPVSRC(value) (((value) & 0xFF) << 8) // Write Protection Violation Source
-
-struct Tc0 // [Timer Counter 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-{
-    volatile unsigned int CCR0;       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR0;       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR0;      // [Stepper Motor Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved1;    // Reserve 4 bytes
-    const volatile unsigned int CV0;  // [Counter Value (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA0;        // [Register A (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB0;        // [Register B (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC0;        // [Register C (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR0;  // [Status Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER0;       // [Interrupt Enable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR0;       // [Interrupt Disable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR0; // [Interrupt Mask Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved2[4]; // Reserve 16 bytes
-    volatile unsigned int CCR1;       // [Channel Control Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR1;       // [Channel Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR1;      // [Stepper Motor Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved3;    // Reserve 4 bytes
-    const volatile unsigned int CV1;  // [Counter Value (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA1;        // [Register A (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB1;        // [Register B (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC1;        // [Register C (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR1;  // [Status Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER1;       // [Interrupt Enable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR1;       // [Interrupt Disable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR1; // [Interrupt Mask Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved4[4]; // Reserve 16 bytes
-    volatile unsigned int CCR2;       // [Channel Control Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR2;       // [Channel Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR2;      // [Stepper Motor Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved5;    // Reserve 4 bytes
-    const volatile unsigned int CV2;  // [Counter Value (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA2;        // [Register A (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB2;        // [Register B (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC2;        // [Register C (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR2;  // [Status Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER2;       // [Interrupt Enable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR2;       // [Interrupt Disable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR2; // [Interrupt Mask Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved6[4]; // Reserve 16 bytes
-    volatile unsigned int BCR;        // [Block Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159522)
-    volatile unsigned int BMR;        // [Block Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1157922)
-    volatile unsigned int QIER;       // [QDEC Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158557)
-    volatile unsigned int QIDR;       // [QDEC Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158748)
-    const volatile unsigned int QIMR; // [QDEC Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158939)
-    const volatile unsigned int QISR; // [QDEC Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159130)
-    volatile unsigned int FMR;        // [Fault Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277700)
-    const unsigned int _Reserved7[2]; // Reserve 8 bytes
-    volatile unsigned int WPMR;       // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277892)
-};
-
-#define TC0 ((struct Tc0 *)0x40080000) // [Timer Counter 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
 
 #define TC0_CCR0  (*(volatile unsigned int *)0x40080000)       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
 #define TC0_CMR0  (*(volatile unsigned int *)0x40080004)       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
@@ -1355,60 +1228,6 @@ struct Tc0 // [Timer Counter 0](https://code.fbi.h-da.de/eingebettete-systeme/ar
 #define TC0_WPMR_WPEN         0x00000001 // Write Protection Enable
 #define TC0_WPMR_WPKEY_PASSWD 0x54494D00 // Writing any other value in this field aborts the write operation of the WPEN bit.Always reads as 0
 
-struct Tc1 // [Timer Counter 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-{
-    volatile unsigned int CCR0;       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR0;       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR0;      // [Stepper Motor Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved1;    // Reserve 4 bytes
-    const volatile unsigned int CV0;  // [Counter Value (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA0;        // [Register A (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB0;        // [Register B (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC0;        // [Register C (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR0;  // [Status Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER0;       // [Interrupt Enable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR0;       // [Interrupt Disable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR0; // [Interrupt Mask Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved2[4]; // Reserve 16 bytes
-    volatile unsigned int CCR1;       // [Channel Control Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR1;       // [Channel Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR1;      // [Stepper Motor Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved3;    // Reserve 4 bytes
-    const volatile unsigned int CV1;  // [Counter Value (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA1;        // [Register A (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB1;        // [Register B (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC1;        // [Register C (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR1;  // [Status Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER1;       // [Interrupt Enable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR1;       // [Interrupt Disable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR1; // [Interrupt Mask Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved4[4]; // Reserve 16 bytes
-    volatile unsigned int CCR2;       // [Channel Control Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR2;       // [Channel Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR2;      // [Stepper Motor Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved5;    // Reserve 4 bytes
-    const volatile unsigned int CV2;  // [Counter Value (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA2;        // [Register A (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB2;        // [Register B (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC2;        // [Register C (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR2;  // [Status Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER2;       // [Interrupt Enable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR2;       // [Interrupt Disable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR2; // [Interrupt Mask Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved6[4]; // Reserve 16 bytes
-    volatile unsigned int BCR;        // [Block Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159522)
-    volatile unsigned int BMR;        // [Block Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1157922)
-    volatile unsigned int QIER;       // [QDEC Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158557)
-    volatile unsigned int QIDR;       // [QDEC Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158748)
-    const volatile unsigned int QIMR; // [QDEC Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158939)
-    const volatile unsigned int QISR; // [QDEC Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159130)
-    volatile unsigned int FMR;        // [Fault Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277700)
-    const unsigned int _Reserved7[2]; // Reserve 8 bytes
-    volatile unsigned int WPMR;       // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277892)
-};
-
-#define TC1 ((struct Tc1 *)0x40084000) // [Timer Counter 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-
 #define TC1_CCR0  (*(volatile unsigned int *)0x40084000)       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
 #define TC1_CMR0  (*(volatile unsigned int *)0x40084004)       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
 #define TC1_SMMR0 (*(volatile unsigned int *)0x40084008)       // [Stepper Motor Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
@@ -1895,60 +1714,6 @@ struct Tc1 // [Timer Counter 1](https://code.fbi.h-da.de/eingebettete-systeme/ar
 
 #define TC1_WPMR_WPEN         0x00000001 // Write Protection Enable
 #define TC1_WPMR_WPKEY_PASSWD 0x54494D00 // Writing any other value in this field aborts the write operation of the WPEN bit.Always reads as 0
-
-struct Tc2 // [Timer Counter 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-{
-    volatile unsigned int CCR0;       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR0;       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR0;      // [Stepper Motor Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved1;    // Reserve 4 bytes
-    const volatile unsigned int CV0;  // [Counter Value (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA0;        // [Register A (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB0;        // [Register B (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC0;        // [Register C (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR0;  // [Status Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER0;       // [Interrupt Enable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR0;       // [Interrupt Disable Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR0; // [Interrupt Mask Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved2[4]; // Reserve 16 bytes
-    volatile unsigned int CCR1;       // [Channel Control Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR1;       // [Channel Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR1;      // [Stepper Motor Mode Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved3;    // Reserve 4 bytes
-    const volatile unsigned int CV1;  // [Counter Value (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA1;        // [Register A (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB1;        // [Register B (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC1;        // [Register C (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR1;  // [Status Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER1;       // [Interrupt Enable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR1;       // [Interrupt Disable Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR1; // [Interrupt Mask Register (channel = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved4[4]; // Reserve 16 bytes
-    volatile unsigned int CCR2;       // [Channel Control Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
-    volatile unsigned int CMR2;       // [Channel Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
-    volatile unsigned int SMMR2;      // [Stepper Motor Mode Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1276990)
-    const unsigned int _Reserved5;    // Reserve 4 bytes
-    const volatile unsigned int CV2;  // [Counter Value (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1110732)
-    volatile unsigned int RA2;        // [Register A (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076458)
-    volatile unsigned int RB2;        // [Register B (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1237516)
-    volatile unsigned int RC2;        // [Register C (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1076919)
-    const volatile unsigned int SR2;  // [Status Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077150)
-    volatile unsigned int IER2;       // [Interrupt Enable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077428)
-    volatile unsigned int IDR2;       // [Interrupt Disable Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077705)
-    const volatile unsigned int IMR2; // [Interrupt Mask Register (channel = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1077982)
-    const unsigned int _Reserved6[4]; // Reserve 16 bytes
-    volatile unsigned int BCR;        // [Block Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159522)
-    volatile unsigned int BMR;        // [Block Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1157922)
-    volatile unsigned int QIER;       // [QDEC Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158557)
-    volatile unsigned int QIDR;       // [QDEC Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158748)
-    const volatile unsigned int QIMR; // [QDEC Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1158939)
-    const volatile unsigned int QISR; // [QDEC Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1159130)
-    volatile unsigned int FMR;        // [Fault Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277700)
-    const unsigned int _Reserved7[2]; // Reserve 8 bytes
-    volatile unsigned int WPMR;       // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1277892)
-};
-
-#define TC2 ((struct Tc2 *)0x40088000) // [Timer Counter 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
 
 #define TC2_CCR0  (*(volatile unsigned int *)0x40088000)       // [Channel Control Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1108771)
 #define TC2_CMR0  (*(volatile unsigned int *)0x40088004)       // [Channel Mode Register (channel = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G27.1075116)
@@ -2437,35 +2202,6 @@ struct Tc2 // [Timer Counter 2](https://code.fbi.h-da.de/eingebettete-systeme/ar
 #define TC2_WPMR_WPEN         0x00000001 // Write Protection Enable
 #define TC2_WPMR_WPKEY_PASSWD 0x54494D00 // Writing any other value in this field aborts the write operation of the WPEN bit.Always reads as 0
 
-struct Twi0 // [Two-wire Interface 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1073261)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1124672)
-    volatile unsigned int MMR;         // [Master Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206439)
-    volatile unsigned int SMR;         // [Slave Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206533)
-    volatile unsigned int IADR;        // [Internal Address Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206552)
-    volatile unsigned int CWGR;        // [Clock Waveform Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1127050)
-    const unsigned int _Reserved1[3];  // Reserve 12 bytes
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1127463)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1130123)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131064)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131251)
-    const volatile unsigned int RHR;   // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131534)
-    volatile unsigned int THR;         // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131912)
-    const unsigned int _Reserved2[50]; // Reserve 200 bytes
-    volatile unsigned int RPR;         // [Receive Pointer Register]()
-    volatile unsigned int RCR;         // [Receive Counter Register]()
-    volatile unsigned int TPR;         // [Transmit Pointer Register]()
-    volatile unsigned int TCR;         // [Transmit Counter Register]()
-    volatile unsigned int RNPR;        // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;        // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;        // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;        // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;        // [Transfer Control Register]()
-    const volatile unsigned int PTSR;  // [Transfer Status Register]()
-};
-
-#define TWI0 ((struct Twi0 *)0x4008C000) // [Two-wire Interface 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1073261)
-
 #define TWI0_CR   (*(volatile unsigned int *)0x4008C000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1124672)
 #define TWI0_MMR  (*(volatile unsigned int *)0x4008C004)       // [Master Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206439)
 #define TWI0_SMR  (*(volatile unsigned int *)0x4008C008)       // [Slave Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206533)
@@ -2601,35 +2337,6 @@ struct Twi0 // [Two-wire Interface 0](https://code.fbi.h-da.de/eingebettete-syst
 #define TWI0_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define TWI0_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
 
-struct Twi1 // [Two-wire Interface 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1073261)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1124672)
-    volatile unsigned int MMR;         // [Master Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206439)
-    volatile unsigned int SMR;         // [Slave Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206533)
-    volatile unsigned int IADR;        // [Internal Address Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206552)
-    volatile unsigned int CWGR;        // [Clock Waveform Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1127050)
-    const unsigned int _Reserved1[3];  // Reserve 12 bytes
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1127463)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1130123)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131064)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131251)
-    const volatile unsigned int RHR;   // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131534)
-    volatile unsigned int THR;         // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1131912)
-    const unsigned int _Reserved2[50]; // Reserve 200 bytes
-    volatile unsigned int RPR;         // [Receive Pointer Register]()
-    volatile unsigned int RCR;         // [Receive Counter Register]()
-    volatile unsigned int TPR;         // [Transmit Pointer Register]()
-    volatile unsigned int TCR;         // [Transmit Counter Register]()
-    volatile unsigned int RNPR;        // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;        // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;        // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;        // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;        // [Transfer Control Register]()
-    const volatile unsigned int PTSR;  // [Transfer Status Register]()
-};
-
-#define TWI1 ((struct Twi1 *)0x40090000) // [Two-wire Interface 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1073261)
-
 #define TWI1_CR   (*(volatile unsigned int *)0x40090000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1124672)
 #define TWI1_MMR  (*(volatile unsigned int *)0x40090004)       // [Master Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206439)
 #define TWI1_SMR  (*(volatile unsigned int *)0x40090008)       // [Slave Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G24.1206533)
@@ -2764,153 +2471,6 @@ struct Twi1 // [Two-wire Interface 1](https://code.fbi.h-da.de/eingebettete-syst
 
 #define TWI1_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define TWI1_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
-
-struct Pwm // [Pulse Width Modulation Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1682294)
-{
-    volatile unsigned int CLK;         // [PWM Clock Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1093674)
-    volatile unsigned int ENA;         // [PWM Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1425406)
-    volatile unsigned int DIS;         // [PWM Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1090946)
-    const volatile unsigned int SR;    // [PWM Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1070432)
-    volatile unsigned int IER1;        // [PWM Interrupt Enable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1172242)
-    volatile unsigned int IDR1;        // [PWM Interrupt Disable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1090954)
-    const volatile unsigned int IMR1;  // [PWM Interrupt Mask Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1090316)
-    const volatile unsigned int ISR1;  // [PWM Interrupt Status Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1159090)
-    volatile unsigned int SCM;         // [PWM Sync Channels Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1147771)
-    const unsigned int _Reserved1;     // Reserve 4 bytes
-    volatile unsigned int SCUC;        // [PWM Sync Channels Update Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1500115)
-    volatile unsigned int SCUP;        // [PWM Sync Channels Update Period Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1149254)
-    volatile unsigned int SCUPUPD;     // [PWM Sync Channels Update Period Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1480470)
-    volatile unsigned int IER2;        // [PWM Interrupt Enable Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1170032)
-    volatile unsigned int IDR2;        // [PWM Interrupt Disable Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1571768)
-    const volatile unsigned int IMR2;  // [PWM Interrupt Mask Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1571506)
-    const volatile unsigned int ISR2;  // [PWM Interrupt Status Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1571498)
-    volatile unsigned int OOV;         // [PWM Output Override Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1543569)
-    volatile unsigned int OS;          // [PWM Output Selection Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1151455)
-    volatile unsigned int OSS;         // [PWM Output Selection Set Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1151721)
-    volatile unsigned int OSC;         // [PWM Output Selection Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1151941)
-    volatile unsigned int OSSUPD;      // [PWM Output Selection Set Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1152201)
-    volatile unsigned int OSCUPD;      // [PWM Output Selection Clear Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1152387)
-    volatile unsigned int FMR;         // [PWM Fault Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1152849)
-    const volatile unsigned int FSR;   // [PWM Fault Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1153210)
-    volatile unsigned int FCR;         // [PWM Fault Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1521816)
-    volatile unsigned int FPV;         // [PWM Fault Protection Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1153722)
-    volatile unsigned int FPE1;        // [PWM Fault Protection Enable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1154046)
-    volatile unsigned int FPE2;        // [PWM Fault Protection Enable Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1411006)
-    const unsigned int _Reserved2[2];  // Reserve 8 bytes
-    volatile unsigned int ELMR[2];     // [PWM Event Line 0 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1544766)
-    const unsigned int _Reserved3[10]; // Reserve 43 bytes
-    volatile unsigned int SMMR;        // [PWM Stepper Motor Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1838077)
-    const unsigned int _Reserved4[12]; // Reserve 48 bytes
-    volatile unsigned int WPCR;        // [PWM Write Protect Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1838219)
-    const volatile unsigned int WPSR;  // [PWM Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1279512)
-    const unsigned int _Reserved5[17]; // Reserve 68 bytes
-    volatile unsigned int CMPV0;       // [PWM Comparison 0 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD0;    // [PWM Comparison 0 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM0;       // [PWM Comparison 0 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD0;    // [PWM Comparison 0 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV1;       // [PWM Comparison 1 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD1;    // [PWM Comparison 1 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM1;       // [PWM Comparison 1 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD1;    // [PWM Comparison 1 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV2;       // [PWM Comparison 2 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD2;    // [PWM Comparison 2 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM2;       // [PWM Comparison 2 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD2;    // [PWM Comparison 2 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV3;       // [PWM Comparison 3 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD3;    // [PWM Comparison 3 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM3;       // [PWM Comparison 3 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD3;    // [PWM Comparison 3 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV4;       // [PWM Comparison 4 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD4;    // [PWM Comparison 4 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM4;       // [PWM Comparison 4 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD4;    // [PWM Comparison 4 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV5;       // [PWM Comparison 5 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD5;    // [PWM Comparison 5 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM5;       // [PWM Comparison 5 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD5;    // [PWM Comparison 5 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV6;       // [PWM Comparison 6 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD6;    // [PWM Comparison 6 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM6;       // [PWM Comparison 6 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD6;    // [PWM Comparison 6 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    volatile unsigned int CMPV7;       // [PWM Comparison 7 Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1560657)
-    volatile unsigned int CMPVUPD7;    // [PWM Comparison 7 Value Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1567469)
-    volatile unsigned int CMPM7;       // [PWM Comparison 7 Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677309)
-    volatile unsigned int CMPMUPD7;    // [PWM Comparison 7 Mode Update Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1677504)
-    const unsigned int _Reserved6[20]; // Reserve 80 bytes
-    volatile unsigned int CMR0;        // [PWM Channel Mode Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY0;       // [PWM Channel Duty Cycle Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD0;    // [PWM Channel Duty Cycle Update Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD0;       // [PWM Channel Period Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD0;    // [PWM Channel Period Update Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT0; // [PWM Channel Counter Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT0;         // [PWM Channel Dead Time Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD0;      // [PWM Channel Dead Time Update Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR1;        // [PWM Channel Mode Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY1;       // [PWM Channel Duty Cycle Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD1;    // [PWM Channel Duty Cycle Update Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD1;       // [PWM Channel Period Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD1;    // [PWM Channel Period Update Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT1; // [PWM Channel Counter Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT1;         // [PWM Channel Dead Time Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD1;      // [PWM Channel Dead Time Update Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR2;        // [PWM Channel Mode Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY2;       // [PWM Channel Duty Cycle Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD2;    // [PWM Channel Duty Cycle Update Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD2;       // [PWM Channel Period Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD2;    // [PWM Channel Period Update Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT2; // [PWM Channel Counter Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT2;         // [PWM Channel Dead Time Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD2;      // [PWM Channel Dead Time Update Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR3;        // [PWM Channel Mode Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY3;       // [PWM Channel Duty Cycle Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD3;    // [PWM Channel Duty Cycle Update Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD3;       // [PWM Channel Period Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD3;    // [PWM Channel Period Update Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT3; // [PWM Channel Counter Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT3;         // [PWM Channel Dead Time Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD3;      // [PWM Channel Dead Time Update Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR4;        // [PWM Channel Mode Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY4;       // [PWM Channel Duty Cycle Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD4;    // [PWM Channel Duty Cycle Update Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD4;       // [PWM Channel Period Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD4;    // [PWM Channel Period Update Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT4; // [PWM Channel Counter Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT4;         // [PWM Channel Dead Time Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD4;      // [PWM Channel Dead Time Update Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR5;        // [PWM Channel Mode Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY5;       // [PWM Channel Duty Cycle Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD5;    // [PWM Channel Duty Cycle Update Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD5;       // [PWM Channel Period Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD5;    // [PWM Channel Period Update Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT5; // [PWM Channel Counter Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT5;         // [PWM Channel Dead Time Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD5;      // [PWM Channel Dead Time Update Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR6;        // [PWM Channel Mode Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY6;       // [PWM Channel Duty Cycle Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD6;    // [PWM Channel Duty Cycle Update Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD6;       // [PWM Channel Period Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD6;    // [PWM Channel Period Update Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT6; // [PWM Channel Counter Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT6;         // [PWM Channel Dead Time Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD6;      // [PWM Channel Dead Time Update Register (ch_num = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int CMR7;        // [PWM Channel Mode Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1841756)
-    volatile unsigned int CDTY7;       // [PWM Channel Duty Cycle Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155535)
-    volatile unsigned int CDTYUPD7;    // [PWM Channel Duty Cycle Update Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735188)
-    volatile unsigned int CPRD7;       // [PWM Channel Period Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1675329)
-    volatile unsigned int CPRDUPD7;    // [PWM Channel Period Update Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1735709)
-    const volatile unsigned int CCNT7; // [PWM Channel Counter Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1127465)
-    volatile unsigned int DT7;         // [PWM Channel Dead Time Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1155164)
-    volatile unsigned int DTUPD7;      // [PWM Channel Dead Time Update Register (ch_num = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1878275)
-    volatile unsigned int TPR;         // [Transmit Pointer Register]()
-    volatile unsigned int TCR;         // [Transmit Counter Register]()
-    const unsigned int _Reserved7[2];  // Reserve 8 bytes
-    volatile unsigned int TNPR;        // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;        // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;        // [Transfer Control Register]()
-    const volatile unsigned int PTSR;  // [Transfer Status Register]()
-};
-
-#define PWM ((struct Pwm *)0x40094000) // [Pulse Width Modulation Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1682294)
 
 #define PWM_CLK      (*(volatile unsigned int *)0x40094000)       // [PWM Clock Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1093674)
 #define PWM_ENA      (*(volatile unsigned int *)0x40094004)       // [PWM Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G29.1425406)
@@ -3881,56 +3441,6 @@ struct Pwm // [Pulse Width Modulation Controller](https://code.fbi.h-da.de/einge
 #define PWM_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define PWM_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
 
-struct Usart0 // [Universal Synchronous Asynchronous Receiver Transmitter 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-{
-    volatile unsigned int CR;                 // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int CR_SPI_MODE;        // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int MR;                 // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int MR_SPI_MODE;        // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int IER;                // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_SPI_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_LIN_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IDR;                // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_SPI_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_LIN_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    const volatile unsigned int IMR;          // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_SPI_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_LIN_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int CSR;          // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_SPI_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_LIN_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int RHR;          // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168260)
-    volatile unsigned int THR;                // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168446)
-    volatile unsigned int BRGR;               // [Baud Rate Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168632)
-    volatile unsigned int RTOR;               // [Receiver Time-out Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168875)
-    volatile unsigned int TTGR;               // [Transmitter Timeguard Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169060)
-    const unsigned int _Reserved1[5];         // Reserve 20 bytes
-    volatile unsigned int FIDI;               // [FI DI Ratio Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169244)
-    const volatile unsigned int NER;          // [Number of Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169428)
-    const unsigned int _Reserved2;            // Reserve 4 bytes
-    volatile unsigned int IF;                 // [IrDA Filter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169611)
-    volatile unsigned int MAN;                // [Manchester Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1180048)
-    volatile unsigned int LINMR;              // [LIN Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1313805)
-    volatile unsigned int LINIR;              // [LIN Identifier Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1314055)
-    const volatile unsigned int LINBRR;       // [LIN Baud Rate Register]()
-    const unsigned int _Reserved3[33];        // Reserve 132 bytes
-    volatile unsigned int WPMR;               // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214665)
-    const volatile unsigned int WPSR;         // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214895)
-    const unsigned int _Reserved4[5];         // Reserve 20 bytes
-    volatile unsigned int RPR;                // [Receive Pointer Register]()
-    volatile unsigned int RCR;                // [Receive Counter Register]()
-    volatile unsigned int TPR;                // [Transmit Pointer Register]()
-    volatile unsigned int TCR;                // [Transmit Counter Register]()
-    volatile unsigned int RNPR;               // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;               // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;               // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;               // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;               // [Transfer Control Register]()
-    const volatile unsigned int PTSR;         // [Transfer Status Register]()
-};
-
-#define USART0 ((struct Usart0 *)0x40098000) // [Universal Synchronous Asynchronous Receiver Transmitter 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-
 #define USART0_CR           (*(volatile unsigned int *)0x40098000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART0_CR_SPI_MODE  (*(volatile unsigned int *)0x40098000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART0_MR           (*(volatile unsigned int *)0x40098004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
@@ -4326,56 +3836,6 @@ struct Usart0 // [Universal Synchronous Asynchronous Receiver Transmitter 0](htt
 
 #define USART0_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define USART0_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
-
-struct Usart1 // [Universal Synchronous Asynchronous Receiver Transmitter 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-{
-    volatile unsigned int CR;                 // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int CR_SPI_MODE;        // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int MR;                 // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int MR_SPI_MODE;        // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int IER;                // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_SPI_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_LIN_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IDR;                // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_SPI_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_LIN_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    const volatile unsigned int IMR;          // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_SPI_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_LIN_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int CSR;          // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_SPI_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_LIN_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int RHR;          // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168260)
-    volatile unsigned int THR;                // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168446)
-    volatile unsigned int BRGR;               // [Baud Rate Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168632)
-    volatile unsigned int RTOR;               // [Receiver Time-out Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168875)
-    volatile unsigned int TTGR;               // [Transmitter Timeguard Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169060)
-    const unsigned int _Reserved1[5];         // Reserve 20 bytes
-    volatile unsigned int FIDI;               // [FI DI Ratio Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169244)
-    const volatile unsigned int NER;          // [Number of Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169428)
-    const unsigned int _Reserved2;            // Reserve 4 bytes
-    volatile unsigned int IF;                 // [IrDA Filter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169611)
-    volatile unsigned int MAN;                // [Manchester Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1180048)
-    volatile unsigned int LINMR;              // [LIN Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1313805)
-    volatile unsigned int LINIR;              // [LIN Identifier Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1314055)
-    const volatile unsigned int LINBRR;       // [LIN Baud Rate Register]()
-    const unsigned int _Reserved3[33];        // Reserve 132 bytes
-    volatile unsigned int WPMR;               // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214665)
-    const volatile unsigned int WPSR;         // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214895)
-    const unsigned int _Reserved4[5];         // Reserve 20 bytes
-    volatile unsigned int RPR;                // [Receive Pointer Register]()
-    volatile unsigned int RCR;                // [Receive Counter Register]()
-    volatile unsigned int TPR;                // [Transmit Pointer Register]()
-    volatile unsigned int TCR;                // [Transmit Counter Register]()
-    volatile unsigned int RNPR;               // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;               // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;               // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;               // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;               // [Transfer Control Register]()
-    const volatile unsigned int PTSR;         // [Transfer Status Register]()
-};
-
-#define USART1 ((struct Usart1 *)0x4009C000) // [Universal Synchronous Asynchronous Receiver Transmitter 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
 
 #define USART1_CR           (*(volatile unsigned int *)0x4009C000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART1_CR_SPI_MODE  (*(volatile unsigned int *)0x4009C000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
@@ -4773,56 +4233,6 @@ struct Usart1 // [Universal Synchronous Asynchronous Receiver Transmitter 1](htt
 #define USART1_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define USART1_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
 
-struct Usart2 // [Universal Synchronous Asynchronous Receiver Transmitter 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-{
-    volatile unsigned int CR;                 // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int CR_SPI_MODE;        // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int MR;                 // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int MR_SPI_MODE;        // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int IER;                // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_SPI_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_LIN_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IDR;                // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_SPI_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_LIN_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    const volatile unsigned int IMR;          // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_SPI_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_LIN_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int CSR;          // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_SPI_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_LIN_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int RHR;          // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168260)
-    volatile unsigned int THR;                // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168446)
-    volatile unsigned int BRGR;               // [Baud Rate Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168632)
-    volatile unsigned int RTOR;               // [Receiver Time-out Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168875)
-    volatile unsigned int TTGR;               // [Transmitter Timeguard Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169060)
-    const unsigned int _Reserved1[5];         // Reserve 20 bytes
-    volatile unsigned int FIDI;               // [FI DI Ratio Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169244)
-    const volatile unsigned int NER;          // [Number of Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169428)
-    const unsigned int _Reserved2;            // Reserve 4 bytes
-    volatile unsigned int IF;                 // [IrDA Filter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169611)
-    volatile unsigned int MAN;                // [Manchester Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1180048)
-    volatile unsigned int LINMR;              // [LIN Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1313805)
-    volatile unsigned int LINIR;              // [LIN Identifier Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1314055)
-    const volatile unsigned int LINBRR;       // [LIN Baud Rate Register]()
-    const unsigned int _Reserved3[33];        // Reserve 132 bytes
-    volatile unsigned int WPMR;               // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214665)
-    const volatile unsigned int WPSR;         // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214895)
-    const unsigned int _Reserved4[5];         // Reserve 20 bytes
-    volatile unsigned int RPR;                // [Receive Pointer Register]()
-    volatile unsigned int RCR;                // [Receive Counter Register]()
-    volatile unsigned int TPR;                // [Transmit Pointer Register]()
-    volatile unsigned int TCR;                // [Transmit Counter Register]()
-    volatile unsigned int RNPR;               // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;               // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;               // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;               // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;               // [Transfer Control Register]()
-    const volatile unsigned int PTSR;         // [Transfer Status Register]()
-};
-
-#define USART2 ((struct Usart2 *)0x400A0000) // [Universal Synchronous Asynchronous Receiver Transmitter 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-
 #define USART2_CR           (*(volatile unsigned int *)0x400A0000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART2_CR_SPI_MODE  (*(volatile unsigned int *)0x400A0000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART2_MR           (*(volatile unsigned int *)0x400A0004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
@@ -5219,56 +4629,6 @@ struct Usart2 // [Universal Synchronous Asynchronous Receiver Transmitter 2](htt
 #define USART2_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define USART2_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
 
-struct Usart3 // [Universal Synchronous Asynchronous Receiver Transmitter 3](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-{
-    volatile unsigned int CR;                 // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int CR_SPI_MODE;        // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
-    volatile unsigned int MR;                 // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int MR_SPI_MODE;        // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
-    volatile unsigned int IER;                // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_SPI_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IER_LIN_MODE;       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167357)
-    volatile unsigned int IDR;                // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_SPI_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    volatile unsigned int IDR_LIN_MODE;       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167566)
-    const volatile unsigned int IMR;          // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_SPI_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int IMR_LIN_MODE; // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167774)
-    const volatile unsigned int CSR;          // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_SPI_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int CSR_LIN_MODE; // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1167983)
-    const volatile unsigned int RHR;          // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168260)
-    volatile unsigned int THR;                // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168446)
-    volatile unsigned int BRGR;               // [Baud Rate Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168632)
-    volatile unsigned int RTOR;               // [Receiver Time-out Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1168875)
-    volatile unsigned int TTGR;               // [Transmitter Timeguard Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169060)
-    const unsigned int _Reserved1[5];         // Reserve 20 bytes
-    volatile unsigned int FIDI;               // [FI DI Ratio Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169244)
-    const volatile unsigned int NER;          // [Number of Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169428)
-    const unsigned int _Reserved2;            // Reserve 4 bytes
-    volatile unsigned int IF;                 // [IrDA Filter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1169611)
-    volatile unsigned int MAN;                // [Manchester Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1180048)
-    volatile unsigned int LINMR;              // [LIN Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1313805)
-    volatile unsigned int LINIR;              // [LIN Identifier Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1314055)
-    const volatile unsigned int LINBRR;       // [LIN Baud Rate Register]()
-    const unsigned int _Reserved3[33];        // Reserve 132 bytes
-    volatile unsigned int WPMR;               // [Write Protection Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214665)
-    const volatile unsigned int WPSR;         // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1214895)
-    const unsigned int _Reserved4[5];         // Reserve 20 bytes
-    volatile unsigned int RPR;                // [Receive Pointer Register]()
-    volatile unsigned int RCR;                // [Receive Counter Register]()
-    volatile unsigned int TPR;                // [Transmit Pointer Register]()
-    volatile unsigned int TCR;                // [Transmit Counter Register]()
-    volatile unsigned int RNPR;               // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;               // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;               // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;               // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;               // [Transfer Control Register]()
-    const volatile unsigned int PTSR;         // [Transfer Status Register]()
-};
-
-#define USART3 ((struct Usart3 *)0x400A4000) // [Universal Synchronous Asynchronous Receiver Transmitter 3](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1163409)
-
 #define USART3_CR           (*(volatile unsigned int *)0x400A4000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART3_CR_SPI_MODE  (*(volatile unsigned int *)0x400A4000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166548)
 #define USART3_MR           (*(volatile unsigned int *)0x400A4004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G26.1166791)
@@ -5664,140 +5024,6 @@ struct Usart3 // [Universal Synchronous Asynchronous Receiver Transmitter 3](htt
 
 #define USART3_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define USART3_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
-
-struct Uotghs // [USB On-The-Go Interface](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1068528)
-{
-    volatile unsigned int DEVCTRL;                   // [Device General Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1086178)
-    const volatile unsigned int DEVISR;              // [Device Global Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1136017)
-    volatile unsigned int DEVICR;                    // [Device Global Interrupt Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1086619)
-    volatile unsigned int DEVIFR;                    // [Device Global Interrupt Set Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1102817)
-    const volatile unsigned int DEVIMR;              // [Device Global Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1086957)
-    volatile unsigned int DEVIDR;                    // [Device Global Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1087127)
-    volatile unsigned int DEVIER;                    // [Device Global Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1087296)
-    volatile unsigned int DEVEPT;                    // [Device Endpoint Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1087465)
-    const volatile unsigned int DEVFNUM;             // [Device Frame Number Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1087640)
-    const unsigned int _Reserved1[55];               // Reserve 220 bytes
-    volatile unsigned int DEVEPTCFG[10];             // [Device Endpoint Configuration Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1087833)
-    const volatile unsigned int DEVEPTISR[10];       // [Device Endpoint Status Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1103025)
-    const volatile unsigned int DEVEPTISR0_ISOENPT;  // [Device Endpoint Status Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1103025)
-    const unsigned int _Reserved2[11];               // Reserve 44 bytes
-    volatile unsigned int DEVEPTICR[10];             // [Device Endpoint Clear Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088572)
-    volatile unsigned int DEVEPTICR0_ISOENPT;        // [Device Endpoint Clear Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088572)
-    const unsigned int _Reserved3[11];               // Reserve 44 bytes
-    volatile unsigned int DEVEPTIFR[10];             // [Device Endpoint Set Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088744)
-    volatile unsigned int DEVEPTIFR0_ISOENPT;        // [Device Endpoint Set Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088744)
-    const unsigned int _Reserved4[11];               // Reserve 44 bytes
-    const volatile unsigned int DEVEPTIMR[10];       // [Device Endpoint Mask Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088916)
-    const volatile unsigned int DEVEPTIMR0_ISOENPT;  // [Device Endpoint Mask Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1088916)
-    const unsigned int _Reserved5[11];               // Reserve 44 bytes
-    volatile unsigned int DEVEPTIER[10];             // [Device Endpoint Enable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089339)
-    volatile unsigned int DEVEPTIER0_ISOENPT;        // [Device Endpoint Enable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089339)
-    const unsigned int _Reserved6[11];               // Reserve 44 bytes
-    volatile unsigned int DEVEPTIDR[10];             // [Device Endpoint Disable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089167)
-    volatile unsigned int DEVEPTIDR0_ISOENPT;        // [Device Endpoint Disable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089167)
-    const unsigned int _Reserved7[59];               // Reserve 236 bytes
-    volatile unsigned int DEVDMANXTDSC1;             // [Device DMA Channel Next Descriptor Address Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS1;            // [Device DMA Channel Address Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL1;            // [Device DMA Channel Control Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS1;             // [Device DMA Channel Status Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    volatile unsigned int DEVDMANXTDSC2;             // [Device DMA Channel Next Descriptor Address Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS2;            // [Device DMA Channel Address Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL2;            // [Device DMA Channel Control Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS2;             // [Device DMA Channel Status Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    volatile unsigned int DEVDMANXTDSC3;             // [Device DMA Channel Next Descriptor Address Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS3;            // [Device DMA Channel Address Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL3;            // [Device DMA Channel Control Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS3;             // [Device DMA Channel Status Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    volatile unsigned int DEVDMANXTDSC4;             // [Device DMA Channel Next Descriptor Address Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS4;            // [Device DMA Channel Address Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL4;            // [Device DMA Channel Control Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS4;             // [Device DMA Channel Status Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    volatile unsigned int DEVDMANXTDSC5;             // [Device DMA Channel Next Descriptor Address Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS5;            // [Device DMA Channel Address Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL5;            // [Device DMA Channel Control Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS5;             // [Device DMA Channel Status Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    volatile unsigned int DEVDMANXTDSC6;             // [Device DMA Channel Next Descriptor Address Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089512)
-    volatile unsigned int DEVDMAADDRESS6;            // [Device DMA Channel Address Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089685)
-    volatile unsigned int DEVDMACONTROL6;            // [Device DMA Channel Control Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1089865)
-    volatile unsigned int DEVDMASTATUS6;             // [Device DMA Channel Status Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090103)
-    const unsigned int _Reserved8[36];               // Reserve 144 bytes
-    volatile unsigned int HSTCTRL;                   // [Host General Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090296)
-    const volatile unsigned int HSTISR;              // [Host Global Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090524)
-    volatile unsigned int HSTICR;                    // [Host Global Interrupt Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090719)
-    volatile unsigned int HSTIFR;                    // [Host Global Interrupt Set Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1090888)
-    const volatile unsigned int HSTIMR;              // [Host Global Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1091057)
-    volatile unsigned int HSTIDR;                    // [Host Global Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1091250)
-    volatile unsigned int HSTIER;                    // [Host Global Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1091419)
-    volatile unsigned int HSTPIP;                    // [Host Pipe Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092322)
-    volatile unsigned int HSTFNUM;                   // [Host Frame Number Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1091588)
-    volatile unsigned int HSTADDR1;                  // [Host Address 1 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1100830)
-    volatile unsigned int HSTADDR2;                  // [Host Address 2 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1091959)
-    volatile unsigned int HSTADDR3;                  // [Host Address 3 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092153)
-    const unsigned int _Reserved9[52];               // Reserve 208 bytes
-    volatile unsigned int HSTPIPCFG[10];             // [Host Pipe Configuration Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092498)
-    volatile unsigned int HSTPIPCFG0_HSBOHSCP;       // [Host Pipe Configuration Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092498)
-    const unsigned int _Reserved10[11];              // Reserve 44 bytes
-    const volatile unsigned int HSTPIPISR[10];       // [Host Pipe Status Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092863)
-    const volatile unsigned int HSTPIPISR0_INTPIPES; // [Host Pipe Status Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092863)
-    const volatile unsigned int HSTPIPISR0_ISOPIPES; // [Host Pipe Status Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1092863)
-    const unsigned int _Reserved11[11];              // Reserve 44 bytes
-    volatile unsigned int HSTPIPICR[10];             // [Host Pipe Clear Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093182)
-    volatile unsigned int HSTPIPICR0_INTPIPES;       // [Host Pipe Clear Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093182)
-    volatile unsigned int HSTPIPICR0_ISOPIPES;       // [Host Pipe Clear Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093182)
-    const unsigned int _Reserved12[11];              // Reserve 44 bytes
-    volatile unsigned int HSTPIPIFR[10];             // [Host Pipe Set Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1136811)
-    volatile unsigned int HSTPIPIFR0_INTPIPES;       // [Host Pipe Set Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1136811)
-    volatile unsigned int HSTPIPIFR0_ISOPIPES;       // [Host Pipe Set Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1136811)
-    const unsigned int _Reserved13[11];              // Reserve 44 bytes
-    const volatile unsigned int HSTPIPIMR[10];       // [Host Pipe Mask Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093526)
-    const volatile unsigned int HSTPIPIMR0_INTPIPES; // [Host Pipe Mask Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093526)
-    const volatile unsigned int HSTPIPIMR0_ISOPIPES; // [Host Pipe Mask Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093526)
-    const unsigned int _Reserved14[11];              // Reserve 44 bytes
-    volatile unsigned int HSTPIPIER[10];             // [Host Pipe Enable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093916)
-    volatile unsigned int HSTPIPIER0_INTPIPES;       // [Host Pipe Enable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093916)
-    volatile unsigned int HSTPIPIER0_ISOPIPES;       // [Host Pipe Enable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093916)
-    const unsigned int _Reserved15[11];              // Reserve 44 bytes
-    volatile unsigned int HSTPIPIDR[10];             // [Host Pipe Disable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093743)
-    volatile unsigned int HSTPIPIDR0_INTPIPES;       // [Host Pipe Disable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093743)
-    volatile unsigned int HSTPIPIDR0_ISOPIPES;       // [Host Pipe Disable Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1093743)
-    const unsigned int _Reserved16[11];              // Reserve 44 bytes
-    volatile unsigned int HSTPIPINRQ[10];            // [Host Pipe IN Request Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094089)
-    volatile unsigned int HSTPIPERR[10];             // [Host Pipe Error Register (n = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094264)
-    const unsigned int _Reserved17[23];              // Reserve 95 bytes
-    volatile unsigned int HSTDMANXTDSC1;             // [Host DMA Channel Next Descriptor Address Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS1;            // [Host DMA Channel Address Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL1;            // [Host DMA Channel Control Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS1;             // [Host DMA Channel Status Register (n = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    volatile unsigned int HSTDMANXTDSC2;             // [Host DMA Channel Next Descriptor Address Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS2;            // [Host DMA Channel Address Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL2;            // [Host DMA Channel Control Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS2;             // [Host DMA Channel Status Register (n = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    volatile unsigned int HSTDMANXTDSC3;             // [Host DMA Channel Next Descriptor Address Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS3;            // [Host DMA Channel Address Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL3;            // [Host DMA Channel Control Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS3;             // [Host DMA Channel Status Register (n = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    volatile unsigned int HSTDMANXTDSC4;             // [Host DMA Channel Next Descriptor Address Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS4;            // [Host DMA Channel Address Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL4;            // [Host DMA Channel Control Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS4;             // [Host DMA Channel Status Register (n = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    volatile unsigned int HSTDMANXTDSC5;             // [Host DMA Channel Next Descriptor Address Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS5;            // [Host DMA Channel Address Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL5;            // [Host DMA Channel Control Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS5;             // [Host DMA Channel Status Register (n = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    volatile unsigned int HSTDMANXTDSC6;             // [Host DMA Channel Next Descriptor Address Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1104242)
-    volatile unsigned int HSTDMAADDRESS6;            // [Host DMA Channel Address Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094631)
-    volatile unsigned int HSTDMACONTROL6;            // [Host DMA Channel Control Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094804)
-    volatile unsigned int HSTDMASTATUS6;             // [Host DMA Channel Status Register (n = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1094978)
-    const unsigned int _Reserved18[36];              // Reserve 144 bytes
-    volatile unsigned int CTRL;                      // [General Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1102364)
-    const volatile unsigned int SR;                  // [General Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1084250)
-    volatile unsigned int SCR;                       // [General Status Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1084497)
-    volatile unsigned int SFR;                       // [General Status Set Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1084666)
-    const unsigned int _Reserved19[7];               // Reserve 28 bytes
-    const volatile unsigned int FSM;                 // [General Finite State Machine Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1085939)
-};
-
-#define UOTGHS ((struct Uotghs *)0x400AC000) // [USB On-The-Go Interface](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1068528)
 
 #define UOTGHS_DEVCTRL             (*(volatile unsigned int *)0x400AC000)       // [Device General Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1086178)
 #define UOTGHS_DEVISR              (*(const volatile unsigned int *)0x400AC004) // [Device Global Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G30.1136017)
@@ -7197,60 +6423,6 @@ struct Uotghs // [USB On-The-Go Interface](https://code.fbi.h-da.de/eingebettete
 #define UOTGHS_FSM_DRDSTATE_B_HOST           0x0000000E // In this state, the B-device acts as the Host
 #define UOTGHS_FSM_DRDSTATE_B_SRP_INIT       0x0000000F // In this state, the B-device attempts to start a session using the SRP protocol
 
-struct Emac // [Ethernet MAC 10/100](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1046991)
-{
-    volatile unsigned int NCR;        // [Network Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1072980)
-    volatile unsigned int NCFGR;      // [Network Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1149047)
-    const volatile unsigned int NSR;  // [Network Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1150025)
-    const unsigned int _Reserved1[2]; // Reserve 8 bytes
-    volatile unsigned int TSR;        // [Transmit Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1150335)
-    volatile unsigned int RBQP;       // [Receive Buffer Queue Pointer Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1151442)
-    volatile unsigned int TBQP;       // [Transmit Buffer Queue Pointer Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1172867)
-    volatile unsigned int RSR;        // [Receive Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1172862)
-    volatile unsigned int ISR;        // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1152176)
-    volatile unsigned int IER;        // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1269410)
-    volatile unsigned int IDR;        // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223058)
-    const volatile unsigned int IMR;  // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223069)
-    volatile unsigned int MAN;        // [Phy Maintenance Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1242252)
-    volatile unsigned int PTR;        // [Pause Time Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1154119)
-    volatile unsigned int PFR;        // [Pause Frames Received Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1175917)
-    volatile unsigned int FTO;        // [Frames Transmitted Ok Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1158097)
-    volatile unsigned int SCF;        // [Single Collision Frames Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1158151)
-    volatile unsigned int MCF;        // [Multiple Collision Frames Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1158376)
-    volatile unsigned int FRO;        // [Frames Received Ok Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1158599)
-    volatile unsigned int FCSE;       // [Frame Check Sequence Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1158830)
-    volatile unsigned int ALE;        // [Alignment Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1159073)
-    volatile unsigned int DTF;        // [Deferred Transmission Frames Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1159314)
-    volatile unsigned int LCOL;       // [Late Collisions Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1159547)
-    volatile unsigned int ECOL;       // [Excessive Collisions Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1159780)
-    volatile unsigned int TUND;       // [Transmit Underrun Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1160180)
-    volatile unsigned int CSE;        // [Carrier Sense Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1160590)
-    volatile unsigned int RRE;        // [Receive Resource Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1160830)
-    volatile unsigned int ROV;        // [Receive Overrun Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1161061)
-    volatile unsigned int RSE;        // [Receive Symbol Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223311)
-    volatile unsigned int ELE;        // [Excessive Length Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1161525)
-    volatile unsigned int RJA;        // [Receive Jabbers Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1161763)
-    volatile unsigned int USF;        // [Undersize Frames Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1271614)
-    volatile unsigned int STE;        // [SQE Test Errors Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1162226)
-    volatile unsigned int RLE;        // [Received Length Field Mismatch Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1162456)
-    const unsigned int _Reserved2;    // Reserve 4 bytes
-    volatile unsigned int HRB;        // [Hash Register Bottom [31:0] Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1262976)
-    volatile unsigned int HRT;        // [Hash Register Top [63:32] Register]()
-    volatile unsigned int SA1B;       // [Specific Address 1 Bottom Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223117)
-    volatile unsigned int SA1T;       // [Specific Address 1 Top Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1173265)
-    volatile unsigned int SA2B;       // [Specific Address 2 Bottom Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223136)
-    volatile unsigned int SA2T;       // [Specific Address 2 Top Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1173679)
-    volatile unsigned int SA3B;       // [Specific Address 3 Bottom Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223155)
-    volatile unsigned int SA3T;       // [Specific Address 3 Top Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1174093)
-    volatile unsigned int SA4B;       // [Specific Address 4 Bottom Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1223174)
-    volatile unsigned int SA4T;       // [Specific Address 4 Top Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1174507)
-    volatile unsigned int TID;        // [Type ID Checking Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1174751)
-    const unsigned int _Reserved3;    // Reserve 4 bytes
-    volatile unsigned int USRIO;      // [User Input/Output Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1175990)
-};
-
-#define EMAC ((struct Emac *)0x400B0000) // [Ethernet MAC 10/100](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1046991)
-
 #define EMAC_NCR   (*(volatile unsigned int *)0x400B0000)       // [Network Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1072980)
 #define EMAC_NCFGR (*(volatile unsigned int *)0x400B0004)       // [Network Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1149047)
 #define EMAC_NSR   (*(const volatile unsigned int *)0x400B0008) // [Network Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G32.1150025)
@@ -7476,91 +6648,6 @@ struct Emac // [Ethernet MAC 10/100](https://code.fbi.h-da.de/eingebettete-syste
 
 #define EMAC_USRIO_RMII  0x00000001 // Reduce MII
 #define EMAC_USRIO_CLKEN 0x00000002 // Clock Enable
-
-struct Can0 // [Controller Area Network 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1281942)
-{
-    volatile unsigned int MR;            // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1203895)
-    volatile unsigned int IER;           // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204127)
-    volatile unsigned int IDR;           // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204398)
-    const volatile unsigned int IMR;     // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204669)
-    const volatile unsigned int SR;      // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204941)
-    volatile unsigned int BR;            // [Baudrate Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205284)
-    const volatile unsigned int TIM;     // [Timer Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205507)
-    const volatile unsigned int TIMESTP; // [Timestamp Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205742)
-    const volatile unsigned int ECR;     // [Error Counter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205978)
-    volatile unsigned int TCR;           // [Transfer Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206172)
-    volatile unsigned int ACR;           // [Abort Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206432)
-    const unsigned int _Reserved1[46];   // Reserve 184 bytes
-    volatile unsigned int WPMR;          // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1257255)
-    const volatile unsigned int WPSR;    // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1257228)
-    const unsigned int _Reserved2[69];   // Reserve 276 bytes
-    volatile unsigned int MMR0;          // [Mailbox Mode Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM0;          // [Mailbox Acceptance Mask Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID0;          // [Mailbox ID Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID0;   // [Mailbox Family ID Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR0;    // [Mailbox Status Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL0;          // [Mailbox Data Low Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH0;          // [Mailbox Data High Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR0;          // [Mailbox Control Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR1;          // [Mailbox Mode Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM1;          // [Mailbox Acceptance Mask Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID1;          // [Mailbox ID Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID1;   // [Mailbox Family ID Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR1;    // [Mailbox Status Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL1;          // [Mailbox Data Low Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH1;          // [Mailbox Data High Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR1;          // [Mailbox Control Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR2;          // [Mailbox Mode Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM2;          // [Mailbox Acceptance Mask Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID2;          // [Mailbox ID Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID2;   // [Mailbox Family ID Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR2;    // [Mailbox Status Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL2;          // [Mailbox Data Low Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH2;          // [Mailbox Data High Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR2;          // [Mailbox Control Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR3;          // [Mailbox Mode Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM3;          // [Mailbox Acceptance Mask Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID3;          // [Mailbox ID Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID3;   // [Mailbox Family ID Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR3;    // [Mailbox Status Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL3;          // [Mailbox Data Low Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH3;          // [Mailbox Data High Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR3;          // [Mailbox Control Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR4;          // [Mailbox Mode Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM4;          // [Mailbox Acceptance Mask Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID4;          // [Mailbox ID Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID4;   // [Mailbox Family ID Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR4;    // [Mailbox Status Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL4;          // [Mailbox Data Low Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH4;          // [Mailbox Data High Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR4;          // [Mailbox Control Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR5;          // [Mailbox Mode Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM5;          // [Mailbox Acceptance Mask Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID5;          // [Mailbox ID Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID5;   // [Mailbox Family ID Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR5;    // [Mailbox Status Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL5;          // [Mailbox Data Low Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH5;          // [Mailbox Data High Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR5;          // [Mailbox Control Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR6;          // [Mailbox Mode Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM6;          // [Mailbox Acceptance Mask Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID6;          // [Mailbox ID Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID6;   // [Mailbox Family ID Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR6;    // [Mailbox Status Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL6;          // [Mailbox Data Low Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH6;          // [Mailbox Data High Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR6;          // [Mailbox Control Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR7;          // [Mailbox Mode Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM7;          // [Mailbox Acceptance Mask Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID7;          // [Mailbox ID Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID7;   // [Mailbox Family ID Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR7;    // [Mailbox Status Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL7;          // [Mailbox Data Low Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH7;          // [Mailbox Data High Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR7;          // [Mailbox Control Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-};
-
-#define CAN0 ((struct Can0 *)0x400B4000) // [Controller Area Network 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1281942)
 
 #define CAN0_MR      (*(volatile unsigned int *)0x400B4000)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1203895)
 #define CAN0_IER     (*(volatile unsigned int *)0x400B4004)       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204127)
@@ -8064,91 +7151,6 @@ struct Can0 // [Controller Area Network 0](https://code.fbi.h-da.de/eingebettete
 #define CAN0_MCR7_MACR        0x00400000              // Abort Request for Mailbox x
 #define CAN0_MCR7_MTCR        0x00800000              // Mailbox Transfer Command
 
-struct Can1 // [Controller Area Network 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1281942)
-{
-    volatile unsigned int MR;            // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1203895)
-    volatile unsigned int IER;           // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204127)
-    volatile unsigned int IDR;           // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204398)
-    const volatile unsigned int IMR;     // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204669)
-    const volatile unsigned int SR;      // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204941)
-    volatile unsigned int BR;            // [Baudrate Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205284)
-    const volatile unsigned int TIM;     // [Timer Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205507)
-    const volatile unsigned int TIMESTP; // [Timestamp Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205742)
-    const volatile unsigned int ECR;     // [Error Counter Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1205978)
-    volatile unsigned int TCR;           // [Transfer Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206172)
-    volatile unsigned int ACR;           // [Abort Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206432)
-    const unsigned int _Reserved1[46];   // Reserve 184 bytes
-    volatile unsigned int WPMR;          // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1257255)
-    const volatile unsigned int WPSR;    // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1257228)
-    const unsigned int _Reserved2[69];   // Reserve 276 bytes
-    volatile unsigned int MMR0;          // [Mailbox Mode Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM0;          // [Mailbox Acceptance Mask Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID0;          // [Mailbox ID Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID0;   // [Mailbox Family ID Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR0;    // [Mailbox Status Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL0;          // [Mailbox Data Low Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH0;          // [Mailbox Data High Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR0;          // [Mailbox Control Register (MB = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR1;          // [Mailbox Mode Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM1;          // [Mailbox Acceptance Mask Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID1;          // [Mailbox ID Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID1;   // [Mailbox Family ID Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR1;    // [Mailbox Status Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL1;          // [Mailbox Data Low Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH1;          // [Mailbox Data High Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR1;          // [Mailbox Control Register (MB = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR2;          // [Mailbox Mode Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM2;          // [Mailbox Acceptance Mask Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID2;          // [Mailbox ID Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID2;   // [Mailbox Family ID Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR2;    // [Mailbox Status Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL2;          // [Mailbox Data Low Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH2;          // [Mailbox Data High Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR2;          // [Mailbox Control Register (MB = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR3;          // [Mailbox Mode Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM3;          // [Mailbox Acceptance Mask Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID3;          // [Mailbox ID Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID3;   // [Mailbox Family ID Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR3;    // [Mailbox Status Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL3;          // [Mailbox Data Low Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH3;          // [Mailbox Data High Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR3;          // [Mailbox Control Register (MB = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR4;          // [Mailbox Mode Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM4;          // [Mailbox Acceptance Mask Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID4;          // [Mailbox ID Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID4;   // [Mailbox Family ID Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR4;    // [Mailbox Status Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL4;          // [Mailbox Data Low Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH4;          // [Mailbox Data High Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR4;          // [Mailbox Control Register (MB = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR5;          // [Mailbox Mode Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM5;          // [Mailbox Acceptance Mask Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID5;          // [Mailbox ID Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID5;   // [Mailbox Family ID Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR5;    // [Mailbox Status Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL5;          // [Mailbox Data Low Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH5;          // [Mailbox Data High Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR5;          // [Mailbox Control Register (MB = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR6;          // [Mailbox Mode Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM6;          // [Mailbox Acceptance Mask Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID6;          // [Mailbox ID Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID6;   // [Mailbox Family ID Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR6;    // [Mailbox Status Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL6;          // [Mailbox Data Low Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH6;          // [Mailbox Data High Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR6;          // [Mailbox Control Register (MB = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-    volatile unsigned int MMR7;          // [Mailbox Mode Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1206875)
-    volatile unsigned int MAM7;          // [Mailbox Acceptance Mask Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207182)
-    volatile unsigned int MID7;          // [Mailbox ID Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207374)
-    const volatile unsigned int MFID7;   // [Mailbox Family ID Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207564)
-    const volatile unsigned int MSR7;    // [Mailbox Status Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1207755)
-    volatile unsigned int MDL7;          // [Mailbox Data Low Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208143)
-    volatile unsigned int MDH7;          // [Mailbox Data High Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208340)
-    volatile unsigned int MCR7;          // [Mailbox Control Register (MB = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1208537)
-};
-
-#define CAN1 ((struct Can1 *)0x400B8000) // [Controller Area Network 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1281942)
-
 #define CAN1_MR      (*(volatile unsigned int *)0x400B8000)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1203895)
 #define CAN1_IER     (*(volatile unsigned int *)0x400B8004)       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204127)
 #define CAN1_IDR     (*(volatile unsigned int *)0x400B8008)       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G31.1204398)
@@ -8651,20 +7653,6 @@ struct Can1 // [Controller Area Network 1](https://code.fbi.h-da.de/eingebettete
 #define CAN1_MCR7_MACR        0x00400000              // Abort Request for Mailbox x
 #define CAN1_MCR7_MTCR        0x00800000              // Mailbox Transfer Command
 
-struct Trng // [True Random Number Generator](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1046996)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1047342)
-    const unsigned int _Reserved1[3];  // Reserve 12 bytes
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1105585)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1047656)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1112665)
-    const volatile unsigned int ISR;   // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1080283)
-    const unsigned int _Reserved2[12]; // Reserve 48 bytes
-    const volatile unsigned int ODATA; // [Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1113277)
-};
-
-#define TRNG ((struct Trng *)0x400BC000) // [True Random Number Generator](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1046996)
-
 #define TRNG_CR    (*(volatile unsigned int *)0x400BC000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1047342)
 #define TRNG_IER   (*(volatile unsigned int *)0x400BC010)       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1105585)
 #define TRNG_IDR   (*(volatile unsigned int *)0x400BC014)       // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G33.1047656)
@@ -8684,45 +7672,6 @@ struct Trng // [True Random Number Generator](https://code.fbi.h-da.de/eingebett
 #define TRNG_ISR_DATRDY 0x00000001 // Data Ready
 
 #define TRNG_ODATA_ODATA(value) (((value) & 0xFFFFFFFF) << 0) // Output Data
-
-struct Adc // [Analog-to-Digital Converter](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1183415)
-{
-    volatile unsigned int CR;            // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1185433)
-    volatile unsigned int MR;            // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1185627)
-    volatile unsigned int SEQR1;         // [Channel Sequence Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1302797)
-    volatile unsigned int SEQR2;         // [Channel Sequence Register 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1302999)
-    volatile unsigned int CHER;          // [Channel Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1186906)
-    volatile unsigned int CHDR;          // [Channel Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1187144)
-    const volatile unsigned int CHSR;    // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1187382)
-    const unsigned int _Reserved1;       // Reserve 4 bytes
-    const volatile unsigned int LCDR;    // [Last Converted Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1187614)
-    volatile unsigned int IER;           // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1187801)
-    volatile unsigned int IDR;           // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1188044)
-    const volatile unsigned int IMR;     // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1188288)
-    const volatile unsigned int ISR;     // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1188532)
-    const unsigned int _Reserved2[2];    // Reserve 8 bytes
-    const volatile unsigned int OVER;    // [Overrun Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1188799)
-    volatile unsigned int EMR;           // [Extended Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1189032)
-    volatile unsigned int CWR;           // [Compare Window Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1189294)
-    volatile unsigned int CGR;           // [Channel Gain Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1280112)
-    volatile unsigned int COR;           // [Channel Offset Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1280390)
-    const volatile unsigned int CDR[16]; // [Channel Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1190051)
-    volatile unsigned int ACR;           // [Analog Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1300656)
-    const unsigned int _Reserved3[19];   // Reserve 76 bytes
-    volatile unsigned int WPMR;          // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1191558)
-    const volatile unsigned int WPSR;    // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1191823)
-    const unsigned int _Reserved4[5];    // Reserve 20 bytes
-    volatile unsigned int RPR;           // [Receive Pointer Register]()
-    volatile unsigned int RCR;           // [Receive Counter Register]()
-    const unsigned int _Reserved5[2];    // Reserve 8 bytes
-    volatile unsigned int RNPR;          // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;          // [Receive Next Counter Register]()
-    const unsigned int _Reserved6[2];    // Reserve 8 bytes
-    volatile unsigned int PTCR;          // [Transfer Control Register]()
-    const volatile unsigned int PTSR;    // [Transfer Status Register]()
-};
-
-#define ADC ((struct Adc *)0x400C0000) // [Analog-to-Digital Converter](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1183415)
 
 #define ADC_CR    (*(volatile unsigned int *)0x400C0000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1185433)
 #define ADC_MR    (*(volatile unsigned int *)0x400C0004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G34.1185627)
@@ -9076,70 +8025,6 @@ struct Adc // [Analog-to-Digital Converter](https://code.fbi.h-da.de/eingebettet
 
 #define ADC_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define ADC_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
-
-struct Dmac // [DMA Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1070829)
-{
-    volatile unsigned int GCFG;         // [DMAC Global Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1392368)
-    volatile unsigned int EN;           // [DMAC Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1392658)
-    volatile unsigned int SREQ;         // [DMAC Software Single Request Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1413723)
-    volatile unsigned int CREQ;         // [DMAC Software Chunk Transfer Request Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1393218)
-    volatile unsigned int LAST;         // [DMAC Software Last Transfer Flag Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1393501)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int EBCIER;       // [DMAC Error, Chained Buffer Transfer Completed Interrupt and Buffer Transfer Completed Interrupt Enable register.](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1394066)
-    volatile unsigned int EBCIDR;       // [DMAC Error, Chained Buffer Transfer Completed Interrupt and Buffer Transfer Completed Interrupt Disable register.](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1394359)
-    const volatile unsigned int EBCIMR; // [DMAC Error, Chained Buffer Transfer Completed Interrupt and Buffer transfer completed Mask Register.](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1394652)
-    const volatile unsigned int EBCISR; // [DMAC Error, Chained Buffer Transfer Completed Interrupt and Buffer transfer completed Status Register.](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1394948)
-    volatile unsigned int CHER;         // [DMAC Channel Handler Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1395241)
-    volatile unsigned int CHDR;         // [DMAC Channel Handler Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1395534)
-    const volatile unsigned int CHSR;   // [DMAC Channel Handler Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1395825)
-    const unsigned int _Reserved2[2];   // Reserve 8 bytes
-    volatile unsigned int SADDR0;       // [DMAC Channel Source Address Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR0;       // [DMAC Channel Destination Address Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR0;        // [DMAC Channel Descriptor Address Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA0;       // [DMAC Channel Control A Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB0;       // [DMAC Channel Control B Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG0;         // [DMAC Channel Configuration Register (ch_num = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved3[4];   // Reserve 16 bytes
-    volatile unsigned int SADDR1;       // [DMAC Channel Source Address Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR1;       // [DMAC Channel Destination Address Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR1;        // [DMAC Channel Descriptor Address Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA1;       // [DMAC Channel Control A Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB1;       // [DMAC Channel Control B Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG1;         // [DMAC Channel Configuration Register (ch_num = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved4[4];   // Reserve 16 bytes
-    volatile unsigned int SADDR2;       // [DMAC Channel Source Address Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR2;       // [DMAC Channel Destination Address Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR2;        // [DMAC Channel Descriptor Address Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA2;       // [DMAC Channel Control A Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB2;       // [DMAC Channel Control B Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG2;         // [DMAC Channel Configuration Register (ch_num = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved5[4];   // Reserve 16 bytes
-    volatile unsigned int SADDR3;       // [DMAC Channel Source Address Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR3;       // [DMAC Channel Destination Address Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR3;        // [DMAC Channel Descriptor Address Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA3;       // [DMAC Channel Control A Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB3;       // [DMAC Channel Control B Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG3;         // [DMAC Channel Configuration Register (ch_num = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved6[4];   // Reserve 16 bytes
-    volatile unsigned int SADDR4;       // [DMAC Channel Source Address Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR4;       // [DMAC Channel Destination Address Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR4;        // [DMAC Channel Descriptor Address Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA4;       // [DMAC Channel Control A Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB4;       // [DMAC Channel Control B Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG4;         // [DMAC Channel Configuration Register (ch_num = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved7[4];   // Reserve 16 bytes
-    volatile unsigned int SADDR5;       // [DMAC Channel Source Address Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396127)
-    volatile unsigned int DADDR5;       // [DMAC Channel Destination Address Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396317)
-    volatile unsigned int DSCR5;        // [DMAC Channel Descriptor Address Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396507)
-    volatile unsigned int CTRLA5;       // [DMAC Channel Control A Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1396705)
-    volatile unsigned int CTRLB5;       // [DMAC Channel Control B Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397240)
-    volatile unsigned int CFG5;         // [DMAC Channel Configuration Register (ch_num = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1397829)
-    const unsigned int _Reserved8[50];  // Reserve 200 bytes
-    volatile unsigned int WPMR;         // [DMAC Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1457422)
-    const volatile unsigned int WPSR;   // [DMAC Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1457710)
-};
-
-#define DMAC ((struct Dmac *)0x400C4000) // [DMA Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1070829)
 
 #define DMAC_GCFG   (*(volatile unsigned int *)0x400C4000)       // [DMAC Global Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1392368)
 #define DMAC_EN     (*(volatile unsigned int *)0x400C4004)       // [DMAC Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G14.1392658)
@@ -9717,37 +8602,6 @@ struct Dmac // [DMA Controller](https://code.fbi.h-da.de/eingebettete-systeme/ar
 #define DMAC_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define DMAC_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
 
-struct Dacc // [Digital-to-Analog Converter Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1165053)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1065603)
-    volatile unsigned int MR;          // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1065790)
-    const unsigned int _Reserved1[2];  // Reserve 8 bytes
-    volatile unsigned int CHER;        // [Channel Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1066140)
-    volatile unsigned int CHDR;        // [Channel Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1094775)
-    const volatile unsigned int CHSR;  // [Channel Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1066509)
-    const unsigned int _Reserved2;     // Reserve 4 bytes
-    volatile unsigned int CDR;         // [Conversion Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1123870)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1066883)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1067071)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1125408)
-    const volatile unsigned int ISR;   // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1122025)
-    const unsigned int _Reserved3[24]; // Reserve 96 bytes
-    volatile unsigned int ACR;         // [Analog Current Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1125650)
-    const unsigned int _Reserved4[19]; // Reserve 76 bytes
-    volatile unsigned int WPMR;        // [Write Protect Mode register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1123029)
-    const volatile unsigned int WPSR;  // [Write Protect Status register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1123605)
-    const unsigned int _Reserved5[7];  // Reserve 28 bytes
-    volatile unsigned int TPR;         // [Transmit Pointer Register]()
-    volatile unsigned int TCR;         // [Transmit Counter Register]()
-    const unsigned int _Reserved6[2];  // Reserve 8 bytes
-    volatile unsigned int TNPR;        // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;        // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;        // [Transfer Control Register]()
-    const volatile unsigned int PTSR;  // [Transfer Status Register]()
-};
-
-#define DACC ((struct Dacc *)0x400C8000) // [Digital-to-Analog Converter Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1165053)
-
 #define DACC_CR   (*(volatile unsigned int *)0x400C8000)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1065603)
 #define DACC_MR   (*(volatile unsigned int *)0x400C8004)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1065790)
 #define DACC_CHER (*(volatile unsigned int *)0x400C8010)       // [Channel Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G35.1066140)
@@ -9873,86 +8727,6 @@ struct Dacc // [Digital-to-Analog Converter Controller](https://code.fbi.h-da.de
 
 #define DACC_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define DACC_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
-
-struct Smc // [Static Memory Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1070829)
-{
-    volatile unsigned int CFG;            // [SMC NFC Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1590817)
-    volatile unsigned int CTRL;           // [SMC NFC Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1126974)
-    const volatile unsigned int SR;       // [SMC NFC Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1363092)
-    volatile unsigned int IER;            // [SMC NFC Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1363374)
-    volatile unsigned int IDR;            // [SMC NFC Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1378270)
-    const volatile unsigned int IMR;      // [SMC NFC Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1377744)
-    volatile unsigned int ADDR;           // [SMC NFC Address Cycle Zero Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1378292)
-    volatile unsigned int BANK;           // [SMC Bank Address Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1397170)
-    volatile unsigned int ECC_CTRL;       // [SMC ECC Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1402725)
-    volatile unsigned int ECC_MD;         // [SMC ECC Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1402994)
-    const volatile unsigned int ECC_SR1;  // [SMC ECC Status 1 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1419185)
-    const volatile unsigned int ECC_PR0;  // [SMC ECC Parity 0 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1379585)
-    const volatile unsigned int ECC_PR1;  // [SMC ECC parity 1 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1664224)
-    const volatile unsigned int ECC_SR2;  // [SMC ECC status 2 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1379346)
-    const volatile unsigned int ECC_PR2;  // [SMC ECC parity 2 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1380990)
-    const volatile unsigned int ECC_PR3;  // [SMC ECC parity 3 Register]()
-    const volatile unsigned int ECC_PR4;  // [SMC ECC parity 4 Register]()
-    const volatile unsigned int ECC_PR5;  // [SMC ECC parity 5 Register]()
-    const volatile unsigned int ECC_PR6;  // [SMC ECC parity 6 Register]()
-    const volatile unsigned int ECC_PR7;  // [SMC ECC parity 7 Register]()
-    const volatile unsigned int ECC_PR8;  // [SMC ECC parity 8 Register]()
-    const volatile unsigned int ECC_PR9;  // [SMC ECC parity 9 Register]()
-    const volatile unsigned int ECC_PR10; // [SMC ECC parity 10 Register]()
-    const volatile unsigned int ECC_PR11; // [SMC ECC parity 11 Register]()
-    const volatile unsigned int ECC_PR12; // [SMC ECC parity 12 Register]()
-    const volatile unsigned int ECC_PR13; // [SMC ECC parity 13 Register]()
-    const volatile unsigned int ECC_PR14; // [SMC ECC parity 14 Register]()
-    const volatile unsigned int ECC_PR15; // [SMC ECC parity 15 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1380990)
-    volatile unsigned int SETUP0;         // [SMC Setup Register (CS_number = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE0;         // [SMC Pulse Register (CS_number = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE0;         // [SMC Cycle Register (CS_number = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS0;       // [SMC Timings Register (CS_number = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE0;          // [SMC Mode Register (CS_number = 0)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP1;         // [SMC Setup Register (CS_number = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE1;         // [SMC Pulse Register (CS_number = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE1;         // [SMC Cycle Register (CS_number = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS1;       // [SMC Timings Register (CS_number = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE1;          // [SMC Mode Register (CS_number = 1)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP2;         // [SMC Setup Register (CS_number = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE2;         // [SMC Pulse Register (CS_number = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE2;         // [SMC Cycle Register (CS_number = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS2;       // [SMC Timings Register (CS_number = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE2;          // [SMC Mode Register (CS_number = 2)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP3;         // [SMC Setup Register (CS_number = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE3;         // [SMC Pulse Register (CS_number = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE3;         // [SMC Cycle Register (CS_number = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS3;       // [SMC Timings Register (CS_number = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE3;          // [SMC Mode Register (CS_number = 3)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP4;         // [SMC Setup Register (CS_number = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE4;         // [SMC Pulse Register (CS_number = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE4;         // [SMC Cycle Register (CS_number = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS4;       // [SMC Timings Register (CS_number = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE4;          // [SMC Mode Register (CS_number = 4)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP5;         // [SMC Setup Register (CS_number = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE5;         // [SMC Pulse Register (CS_number = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE5;         // [SMC Cycle Register (CS_number = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS5;       // [SMC Timings Register (CS_number = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE5;          // [SMC Mode Register (CS_number = 5)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP6;         // [SMC Setup Register (CS_number = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE6;         // [SMC Pulse Register (CS_number = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE6;         // [SMC Cycle Register (CS_number = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS6;       // [SMC Timings Register (CS_number = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE6;          // [SMC Mode Register (CS_number = 6)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int SETUP7;         // [SMC Setup Register (CS_number = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364169)
-    volatile unsigned int PULSE7;         // [SMC Pulse Register (CS_number = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364664)
-    volatile unsigned int CYCLE7;         // [SMC Cycle Register (CS_number = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1364908)
-    volatile unsigned int TIMINGS7;       // [SMC Timings Register (CS_number = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1387154)
-    volatile unsigned int MODE7;          // [SMC Mode Register (CS_number = 7)](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1376124)
-    volatile unsigned int OCMS;           // [SMC OCMS Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1404487)
-    volatile unsigned int KEY1;           // [SMC OCMS KEY1 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1405419)
-    volatile unsigned int KEY2;           // [SMC OCMS KEY2 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1405468)
-    const unsigned int _Reserved1[50];    // Reserve 200 bytes
-    volatile unsigned int WPCR;           // [Write Protection Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1369478)
-    const volatile unsigned int WPSR;     // [Write Protection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1369666)
-};
-
-#define SMC ((struct Smc *)0x400E0000) // [Static Memory Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1070829)
 
 #define SMC_CFG      (*(volatile unsigned int *)0x400E0000)       // [SMC NFC Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1590817)
 #define SMC_CTRL     (*(volatile unsigned int *)0x400E0004)       // [SMC NFC Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G17.1126974)
@@ -10512,40 +9286,6 @@ struct Smc // [Static Memory Controller](https://code.fbi.h-da.de/eingebettete-s
 #define SMC_WPSR_WP_VS(value)   (((value) & 0xF) << 0)    // Write Protection Violation Status
 #define SMC_WPSR_WP_VSRC(value) (((value) & 0xFFFF) << 8) // Write Protection Violation Source
 
-struct Matrix // [AHB Bus Matrix](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1102925)
-{
-    volatile unsigned int MCFG[6];      // [Master Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1064216)
-    const unsigned int _Reserved1[8];   // Reserve 35 bytes
-    volatile unsigned int SCFG[9];      // [Slave Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1064475)
-    const unsigned int _Reserved2[5];   // Reserve 20 bytes
-    volatile unsigned int PRAS0;        // [Priority Register A for Slave 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved3;      // Reserve 4 bytes
-    volatile unsigned int PRAS1;        // [Priority Register A for Slave 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved4;      // Reserve 4 bytes
-    volatile unsigned int PRAS2;        // [Priority Register A for Slave 2](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved5;      // Reserve 4 bytes
-    volatile unsigned int PRAS3;        // [Priority Register A for Slave 3](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved6;      // Reserve 4 bytes
-    volatile unsigned int PRAS4;        // [Priority Register A for Slave 4](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved7;      // Reserve 4 bytes
-    volatile unsigned int PRAS5;        // [Priority Register A for Slave 5](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int PRAS6;        // [Priority Register A for Slave 6](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved9;      // Reserve 4 bytes
-    volatile unsigned int PRAS7;        // [Priority Register A for Slave 7](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved10;     // Reserve 4 bytes
-    volatile unsigned int PRAS8;        // [Priority Register A for Slave 8](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1140174)
-    const unsigned int _Reserved11[15]; // Reserve 60 bytes
-    volatile unsigned int MRCR;         // [Master Remap Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1066908)
-    const unsigned int _Reserved12[4];  // Reserve 16 bytes
-    volatile unsigned int CCFG_SYSIO;   // [System I/O Configuration register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1106277)
-    const unsigned int _Reserved13[51]; // Reserve 204 bytes
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1103323)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1103537)
-};
-
-#define MATRIX ((struct Matrix *)0x400E0400) // [AHB Bus Matrix](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1102925)
-
 #define MATRIX_MCFG0 (*(volatile unsigned int *)0x400E0404)       // [Master Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1064216)
 #define MATRIX_MCFG1 (*(volatile unsigned int *)0x400E0404)       // [Master Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1064216)
 #define MATRIX_MCFG2 (*(volatile unsigned int *)0x400E0404)       // [Master Configuration Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G13.1064216)
@@ -10659,45 +9399,6 @@ struct Matrix // [AHB Bus Matrix](https://code.fbi.h-da.de/eingebettete-systeme/
 
 #define MATRIX_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define MATRIX_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
-
-struct Pmc // [Power Management Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1085194)
-{
-    volatile unsigned int SCER;         // [System Clock Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1085992)
-    volatile unsigned int SCDR;         // [System Clock Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1086183)
-    const volatile unsigned int SCSR;   // [System Clock Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1086375)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int PCER0;        // [Peripheral Clock Enable Register 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1174090)
-    volatile unsigned int PCDR0;        // [Peripheral Clock Disable Register 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1086754)
-    const volatile unsigned int PCSR0;  // [Peripheral Clock Status Register 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1086945)
-    const unsigned int _Reserved2;      // Blocked
-    const unsigned int _Reserved3;      // Blocked
-    const unsigned int _Reserved4;      // Blocked
-    const unsigned int _Reserved5;      // Blocked
-    const unsigned int _Reserved6;      // Reserve 4 bytes
-    volatile unsigned int MCKR;         // [Master Clock Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1087989)
-    const unsigned int _Reserved7;      // Reserve 4 bytes
-    volatile unsigned int USB;          // [USB Clock Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1139277)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int PCK[3];       // [Programmable Clock 0 Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1100636)
-    const unsigned int _Reserved9[4];   // Reserve 18 bytes
-    volatile unsigned int IER;          // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1088766)
-    volatile unsigned int IDR;          // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1088982)
-    const volatile unsigned int SR;     // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1089196)
-    const volatile unsigned int IMR;    // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1089434)
-    volatile unsigned int FSMR;         // [Fast Start-up Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1089648)
-    volatile unsigned int FSPR;         // [Fast Start-up Polarity Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1089849)
-    volatile unsigned int FOCR;         // [Fault Output Clear Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090036)
-    const unsigned int _Reserved10[26]; // Reserve 104 bytes
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1176768)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090494)
-    const unsigned int _Reserved11[6];  // Reserve 20 bytes
-    volatile unsigned int PCER1;        // [Peripheral Clock Enable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090731)
-    volatile unsigned int PCDR1;        // [Peripheral Clock Disable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090921)
-    const volatile unsigned int PCSR1;  // [Peripheral Clock Status Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1091109)
-    volatile unsigned int PCR;          // [Peripheral Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1097984)
-};
-
-#define PMC ((struct Pmc *)0x400E0600) // [Power Management Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1085194)
 
 #define PMC_SCER   (*(volatile unsigned int *)0x400E0600)       // [System Clock Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1085992)
 #define PMC_SCDR   (*(volatile unsigned int *)0x400E0604)       // [System Clock Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1086183)
@@ -11013,32 +9714,6 @@ struct Pmc // [Power Management Controller](https://code.fbi.h-da.de/eingebettet
 #define PMC_PCR_DIV_PERIPH_DIV4_MCK 0x00020000              // Peripheral clock is MCK/4
 #define PMC_PCR_EN                  0x10000000              // Enable
 
-struct Uart // [Universal Asynchronous Receiver Transmitter](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1098697)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1075798)
-    volatile unsigned int MR;          // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076000)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076263)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076456)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076649)
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076842)
-    const volatile unsigned int RHR;   // [Receive Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1077053)
-    volatile unsigned int THR;         // [Transmit Holding Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1077237)
-    volatile unsigned int BRGR;        // [Baud Rate Generator Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1077420)
-    const unsigned int _Reserved1[55]; // Reserve 220 bytes
-    volatile unsigned int RPR;         // [Receive Pointer Register]()
-    volatile unsigned int RCR;         // [Receive Counter Register]()
-    volatile unsigned int TPR;         // [Transmit Pointer Register]()
-    volatile unsigned int TCR;         // [Transmit Counter Register]()
-    volatile unsigned int RNPR;        // [Receive Next Pointer Register]()
-    volatile unsigned int RNCR;        // [Receive Next Counter Register]()
-    volatile unsigned int TNPR;        // [Transmit Next Pointer Register]()
-    volatile unsigned int TNCR;        // [Transmit Next Counter Register]()
-    volatile unsigned int PTCR;        // [Transfer Control Register]()
-    const volatile unsigned int PTSR;  // [Transfer Status Register]()
-};
-
-#define UART ((struct Uart *)0x400E0800) // [Universal Asynchronous Receiver Transmitter](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1098697)
-
 #define UART_CR   (*(volatile unsigned int *)0x400E0800)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1075798)
 #define UART_MR   (*(volatile unsigned int *)0x400E0804)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076000)
 #define UART_IER  (*(volatile unsigned int *)0x400E0808)       // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G25.1076263)
@@ -11151,14 +9826,6 @@ struct Uart // [Universal Asynchronous Receiver Transmitter](https://code.fbi.h-
 #define UART_PTSR_RXTEN 0x00000001 // Receiver Transfer Enable
 #define UART_PTSR_TXTEN 0x00000100 // Transmitter Transfer Enable
 
-struct Chipid // [Chip Identifier](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1063455)
-{
-    const volatile unsigned int CIDR; // [Chip ID Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1070013)
-    const volatile unsigned int EXID; // [Chip ID Extension Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1070659)
-};
-
-#define CHIPID ((struct Chipid *)0x400E0940) // [Chip Identifier](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1063455)
-
 #define CHIPID_CIDR (*(const volatile unsigned int *)0x400E0940) // [Chip ID Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1070013)
 #define CHIPID_EXID (*(const volatile unsigned int *)0x400E0944) // [Chip ID Extension Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G20.1070659)
 
@@ -11219,16 +9886,6 @@ struct Chipid // [Chip Identifier](https://code.fbi.h-da.de/eingebettete-systeme
 
 #define CHIPID_EXID_EXID(value) (((value) & 0xFFFFFFFF) << 0) // Chip ID Extension
 
-struct Efc0 // [Embedded Flash Controller 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1142052)
-{
-    volatile unsigned int FMR;       // [EEFC Flash Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1081257)
-    volatile unsigned int FCR;       // [EEFC Flash Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1117728)
-    const volatile unsigned int FSR; // [EEFC Flash Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1083017)
-    const volatile unsigned int FRR; // [EEFC Flash Result Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1089158)
-};
-
-#define EFC0 ((struct Efc0 *)0x400E0A00) // [Embedded Flash Controller 0](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1142052)
-
 #define EFC0_FMR (*(volatile unsigned int *)0x400E0A00)       // [EEFC Flash Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1081257)
 #define EFC0_FCR (*(volatile unsigned int *)0x400E0A04)       // [EEFC Flash Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1117728)
 #define EFC0_FSR (*(const volatile unsigned int *)0x400E0A08) // [EEFC Flash Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1083017)
@@ -11263,16 +9920,6 @@ struct Efc0 // [Embedded Flash Controller 0](https://code.fbi.h-da.de/eingebette
 
 #define EFC0_FRR_FVALUE(value) (((value) & 0xFFFFFFFF) << 0) // Flash Result Value
 
-struct Efc1 // [Embedded Flash Controller 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1142052)
-{
-    volatile unsigned int FMR;       // [EEFC Flash Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1081257)
-    volatile unsigned int FCR;       // [EEFC Flash Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1117728)
-    const volatile unsigned int FSR; // [EEFC Flash Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1083017)
-    const volatile unsigned int FRR; // [EEFC Flash Result Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1089158)
-};
-
-#define EFC1 ((struct Efc1 *)0x400E0C00) // [Embedded Flash Controller 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1142052)
-
 #define EFC1_FMR (*(volatile unsigned int *)0x400E0C00)       // [EEFC Flash Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1081257)
 #define EFC1_FCR (*(volatile unsigned int *)0x400E0C04)       // [EEFC Flash Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1117728)
 #define EFC1_FSR (*(const volatile unsigned int *)0x400E0C08) // [EEFC Flash Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G10.1083017)
@@ -11306,66 +9953,6 @@ struct Efc1 // [Embedded Flash Controller 1](https://code.fbi.h-da.de/eingebette
 #define EFC1_FSR_FLOCKE 0x00000004 // Flash Lock Error Status
 
 #define EFC1_FRR_FVALUE(value) (((value) & 0xFFFFFFFF) << 0) // Flash Result Value
-
-struct Pioa // [Parallel Input/Output Controller A](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-{
-    volatile unsigned int PER;          // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
-    volatile unsigned int PDR;          // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
-    const volatile unsigned int PSR;    // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int OER;          // [Output Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077204)
-    volatile unsigned int ODR;          // [Output Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077388)
-    const volatile unsigned int OSR;    // [Output Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077571)
-    const unsigned int _Reserved2;      // Reserve 4 bytes
-    volatile unsigned int IFER;         // [Glitch Input Filter Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077755)
-    volatile unsigned int IFDR;         // [Glitch Input Filter Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077938)
-    const volatile unsigned int IFSR;   // [Glitch Input Filter Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078122)
-    const unsigned int _Reserved3;      // Reserve 4 bytes
-    volatile unsigned int SODR;         // [Set Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078305)
-    volatile unsigned int CODR;         // [Clear Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078489)
-    volatile unsigned int ODSR;         // [Output Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078672)
-    const volatile unsigned int PDSR;   // [Pin Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078856)
-    volatile unsigned int IER;          // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079039)
-    volatile unsigned int IDR;          // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079223)
-    const volatile unsigned int IMR;    // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079406)
-    const volatile unsigned int ISR;    // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079590)
-    volatile unsigned int MDER;         // [Multi-driver Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079773)
-    volatile unsigned int MDDR;         // [Multi-driver Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079957)
-    const volatile unsigned int MDSR;   // [Multi-driver Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080140)
-    const unsigned int _Reserved4;      // Reserve 4 bytes
-    volatile unsigned int PUDR;         // [Pull-up Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080324)
-    volatile unsigned int PUER;         // [Pull-up Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080507)
-    const volatile unsigned int PUSR;   // [Pad Pull-up Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080691)
-    const unsigned int _Reserved5;      // Reserve 4 bytes
-    volatile unsigned int ABSR;         // [Peripheral AB Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1145822)
-    const unsigned int _Reserved6[3];   // Reserve 12 bytes
-    volatile unsigned int SCIFSR;       // [System Clock Glitch Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081058)
-    volatile unsigned int DIFSR;        // [Debouncing Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081241)
-    const volatile unsigned int IFDGSR; // [Glitch or Debouncing Input Filter Clock Selection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081425)
-    volatile unsigned int SCDR;         // [Slow Clock Divider Debouncing Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081608)
-    const unsigned int _Reserved7[4];   // Reserve 16 bytes
-    volatile unsigned int OWER;         // [Output Write Enable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081791)
-    volatile unsigned int OWDR;         // [Output Write Disable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081974)
-    const volatile unsigned int OWSR;   // [Output Write Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082158)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int AIMER;        // [Additional Interrupt Modes Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082341)
-    volatile unsigned int AIMDR;        // [Additional Interrupt Modes Disables Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082525)
-    const volatile unsigned int AIMMR;  // [Additional Interrupt Modes Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082708)
-    const unsigned int _Reserved9;      // Reserve 4 bytes
-    volatile unsigned int ESR;          // [Edge Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082892)
-    volatile unsigned int LSR;          // [Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083075)
-    const volatile unsigned int ELSR;   // [Edge/Level Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083259)
-    const unsigned int _Reserved10;     // Reserve 4 bytes
-    volatile unsigned int FELLSR;       // [Falling Edge/Low Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083442)
-    volatile unsigned int REHLSR;       // [Rising Edge/ High Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083626)
-    const volatile unsigned int FRLHSR; // [Fall/Rise - Low/High Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083809)
-    const unsigned int _Reserved11;     // Reserve 4 bytes
-    const volatile unsigned int LOCKSR; // [Lock Status](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083993)
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100105)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100323)
-};
-
-#define PIOA ((struct Pioa *)0x400E0E00) // [Parallel Input/Output Controller A](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
 
 #define PIOA_PER    (*(volatile unsigned int *)0x400E0E00)       // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
 #define PIOA_PDR    (*(volatile unsigned int *)0x400E0E04)       // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
@@ -12739,66 +11326,6 @@ struct Pioa // [Parallel Input/Output Controller A](https://code.fbi.h-da.de/ein
 #define PIOA_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define PIOA_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
 
-struct Piob // [Parallel Input/Output Controller B](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-{
-    volatile unsigned int PER;          // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
-    volatile unsigned int PDR;          // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
-    const volatile unsigned int PSR;    // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int OER;          // [Output Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077204)
-    volatile unsigned int ODR;          // [Output Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077388)
-    const volatile unsigned int OSR;    // [Output Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077571)
-    const unsigned int _Reserved2;      // Reserve 4 bytes
-    volatile unsigned int IFER;         // [Glitch Input Filter Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077755)
-    volatile unsigned int IFDR;         // [Glitch Input Filter Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077938)
-    const volatile unsigned int IFSR;   // [Glitch Input Filter Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078122)
-    const unsigned int _Reserved3;      // Reserve 4 bytes
-    volatile unsigned int SODR;         // [Set Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078305)
-    volatile unsigned int CODR;         // [Clear Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078489)
-    volatile unsigned int ODSR;         // [Output Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078672)
-    const volatile unsigned int PDSR;   // [Pin Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078856)
-    volatile unsigned int IER;          // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079039)
-    volatile unsigned int IDR;          // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079223)
-    const volatile unsigned int IMR;    // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079406)
-    const volatile unsigned int ISR;    // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079590)
-    volatile unsigned int MDER;         // [Multi-driver Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079773)
-    volatile unsigned int MDDR;         // [Multi-driver Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079957)
-    const volatile unsigned int MDSR;   // [Multi-driver Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080140)
-    const unsigned int _Reserved4;      // Reserve 4 bytes
-    volatile unsigned int PUDR;         // [Pull-up Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080324)
-    volatile unsigned int PUER;         // [Pull-up Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080507)
-    const volatile unsigned int PUSR;   // [Pad Pull-up Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080691)
-    const unsigned int _Reserved5;      // Reserve 4 bytes
-    volatile unsigned int ABSR;         // [Peripheral AB Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1145822)
-    const unsigned int _Reserved6[3];   // Reserve 12 bytes
-    volatile unsigned int SCIFSR;       // [System Clock Glitch Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081058)
-    volatile unsigned int DIFSR;        // [Debouncing Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081241)
-    const volatile unsigned int IFDGSR; // [Glitch or Debouncing Input Filter Clock Selection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081425)
-    volatile unsigned int SCDR;         // [Slow Clock Divider Debouncing Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081608)
-    const unsigned int _Reserved7[4];   // Reserve 16 bytes
-    volatile unsigned int OWER;         // [Output Write Enable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081791)
-    volatile unsigned int OWDR;         // [Output Write Disable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081974)
-    const volatile unsigned int OWSR;   // [Output Write Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082158)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int AIMER;        // [Additional Interrupt Modes Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082341)
-    volatile unsigned int AIMDR;        // [Additional Interrupt Modes Disables Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082525)
-    const volatile unsigned int AIMMR;  // [Additional Interrupt Modes Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082708)
-    const unsigned int _Reserved9;      // Reserve 4 bytes
-    volatile unsigned int ESR;          // [Edge Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082892)
-    volatile unsigned int LSR;          // [Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083075)
-    const volatile unsigned int ELSR;   // [Edge/Level Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083259)
-    const unsigned int _Reserved10;     // Reserve 4 bytes
-    volatile unsigned int FELLSR;       // [Falling Edge/Low Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083442)
-    volatile unsigned int REHLSR;       // [Rising Edge/ High Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083626)
-    const volatile unsigned int FRLHSR; // [Fall/Rise - Low/High Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083809)
-    const unsigned int _Reserved11;     // Reserve 4 bytes
-    const volatile unsigned int LOCKSR; // [Lock Status](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083993)
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100105)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100323)
-};
-
-#define PIOB ((struct Piob *)0x400E1000) // [Parallel Input/Output Controller B](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-
 #define PIOB_PER    (*(volatile unsigned int *)0x400E1000)       // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
 #define PIOB_PDR    (*(volatile unsigned int *)0x400E1004)       // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
 #define PIOB_PSR    (*(const volatile unsigned int *)0x400E1008) // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
@@ -14170,66 +12697,6 @@ struct Piob // [Parallel Input/Output Controller B](https://code.fbi.h-da.de/ein
 
 #define PIOB_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define PIOB_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
-
-struct Pioc // [Parallel Input/Output Controller C](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-{
-    volatile unsigned int PER;          // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
-    volatile unsigned int PDR;          // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
-    const volatile unsigned int PSR;    // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int OER;          // [Output Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077204)
-    volatile unsigned int ODR;          // [Output Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077388)
-    const volatile unsigned int OSR;    // [Output Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077571)
-    const unsigned int _Reserved2;      // Reserve 4 bytes
-    volatile unsigned int IFER;         // [Glitch Input Filter Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077755)
-    volatile unsigned int IFDR;         // [Glitch Input Filter Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077938)
-    const volatile unsigned int IFSR;   // [Glitch Input Filter Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078122)
-    const unsigned int _Reserved3;      // Reserve 4 bytes
-    volatile unsigned int SODR;         // [Set Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078305)
-    volatile unsigned int CODR;         // [Clear Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078489)
-    volatile unsigned int ODSR;         // [Output Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078672)
-    const volatile unsigned int PDSR;   // [Pin Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078856)
-    volatile unsigned int IER;          // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079039)
-    volatile unsigned int IDR;          // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079223)
-    const volatile unsigned int IMR;    // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079406)
-    const volatile unsigned int ISR;    // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079590)
-    volatile unsigned int MDER;         // [Multi-driver Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079773)
-    volatile unsigned int MDDR;         // [Multi-driver Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079957)
-    const volatile unsigned int MDSR;   // [Multi-driver Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080140)
-    const unsigned int _Reserved4;      // Reserve 4 bytes
-    volatile unsigned int PUDR;         // [Pull-up Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080324)
-    volatile unsigned int PUER;         // [Pull-up Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080507)
-    const volatile unsigned int PUSR;   // [Pad Pull-up Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080691)
-    const unsigned int _Reserved5;      // Reserve 4 bytes
-    volatile unsigned int ABSR;         // [Peripheral AB Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1145822)
-    const unsigned int _Reserved6[3];   // Reserve 12 bytes
-    volatile unsigned int SCIFSR;       // [System Clock Glitch Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081058)
-    volatile unsigned int DIFSR;        // [Debouncing Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081241)
-    const volatile unsigned int IFDGSR; // [Glitch or Debouncing Input Filter Clock Selection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081425)
-    volatile unsigned int SCDR;         // [Slow Clock Divider Debouncing Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081608)
-    const unsigned int _Reserved7[4];   // Reserve 16 bytes
-    volatile unsigned int OWER;         // [Output Write Enable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081791)
-    volatile unsigned int OWDR;         // [Output Write Disable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081974)
-    const volatile unsigned int OWSR;   // [Output Write Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082158)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int AIMER;        // [Additional Interrupt Modes Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082341)
-    volatile unsigned int AIMDR;        // [Additional Interrupt Modes Disables Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082525)
-    const volatile unsigned int AIMMR;  // [Additional Interrupt Modes Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082708)
-    const unsigned int _Reserved9;      // Reserve 4 bytes
-    volatile unsigned int ESR;          // [Edge Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082892)
-    volatile unsigned int LSR;          // [Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083075)
-    const volatile unsigned int ELSR;   // [Edge/Level Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083259)
-    const unsigned int _Reserved10;     // Reserve 4 bytes
-    volatile unsigned int FELLSR;       // [Falling Edge/Low Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083442)
-    volatile unsigned int REHLSR;       // [Rising Edge/ High Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083626)
-    const volatile unsigned int FRLHSR; // [Fall/Rise - Low/High Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083809)
-    const unsigned int _Reserved11;     // Reserve 4 bytes
-    const volatile unsigned int LOCKSR; // [Lock Status](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083993)
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100105)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100323)
-};
-
-#define PIOC ((struct Pioc *)0x400E1200) // [Parallel Input/Output Controller C](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
 
 #define PIOC_PER    (*(volatile unsigned int *)0x400E1200)       // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
 #define PIOC_PDR    (*(volatile unsigned int *)0x400E1204)       // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
@@ -15603,66 +14070,6 @@ struct Pioc // [Parallel Input/Output Controller C](https://code.fbi.h-da.de/ein
 #define PIOC_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define PIOC_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
 
-struct Piod // [Parallel Input/Output Controller D](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-{
-    volatile unsigned int PER;          // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
-    volatile unsigned int PDR;          // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
-    const volatile unsigned int PSR;    // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
-    const unsigned int _Reserved1;      // Reserve 4 bytes
-    volatile unsigned int OER;          // [Output Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077204)
-    volatile unsigned int ODR;          // [Output Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077388)
-    const volatile unsigned int OSR;    // [Output Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077571)
-    const unsigned int _Reserved2;      // Reserve 4 bytes
-    volatile unsigned int IFER;         // [Glitch Input Filter Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077755)
-    volatile unsigned int IFDR;         // [Glitch Input Filter Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077938)
-    const volatile unsigned int IFSR;   // [Glitch Input Filter Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078122)
-    const unsigned int _Reserved3;      // Reserve 4 bytes
-    volatile unsigned int SODR;         // [Set Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078305)
-    volatile unsigned int CODR;         // [Clear Output Data Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078489)
-    volatile unsigned int ODSR;         // [Output Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078672)
-    const volatile unsigned int PDSR;   // [Pin Data Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1078856)
-    volatile unsigned int IER;          // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079039)
-    volatile unsigned int IDR;          // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079223)
-    const volatile unsigned int IMR;    // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079406)
-    const volatile unsigned int ISR;    // [Interrupt Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079590)
-    volatile unsigned int MDER;         // [Multi-driver Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079773)
-    volatile unsigned int MDDR;         // [Multi-driver Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1079957)
-    const volatile unsigned int MDSR;   // [Multi-driver Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080140)
-    const unsigned int _Reserved4;      // Reserve 4 bytes
-    volatile unsigned int PUDR;         // [Pull-up Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080324)
-    volatile unsigned int PUER;         // [Pull-up Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080507)
-    const volatile unsigned int PUSR;   // [Pad Pull-up Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1080691)
-    const unsigned int _Reserved5;      // Reserve 4 bytes
-    volatile unsigned int ABSR;         // [Peripheral AB Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1145822)
-    const unsigned int _Reserved6[3];   // Reserve 12 bytes
-    volatile unsigned int SCIFSR;       // [System Clock Glitch Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081058)
-    volatile unsigned int DIFSR;        // [Debouncing Input Filter Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081241)
-    const volatile unsigned int IFDGSR; // [Glitch or Debouncing Input Filter Clock Selection Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081425)
-    volatile unsigned int SCDR;         // [Slow Clock Divider Debouncing Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081608)
-    const unsigned int _Reserved7[4];   // Reserve 16 bytes
-    volatile unsigned int OWER;         // [Output Write Enable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081791)
-    volatile unsigned int OWDR;         // [Output Write Disable](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1081974)
-    const volatile unsigned int OWSR;   // [Output Write Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082158)
-    const unsigned int _Reserved8;      // Reserve 4 bytes
-    volatile unsigned int AIMER;        // [Additional Interrupt Modes Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082341)
-    volatile unsigned int AIMDR;        // [Additional Interrupt Modes Disables Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082525)
-    const volatile unsigned int AIMMR;  // [Additional Interrupt Modes Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082708)
-    const unsigned int _Reserved9;      // Reserve 4 bytes
-    volatile unsigned int ESR;          // [Edge Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1082892)
-    volatile unsigned int LSR;          // [Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083075)
-    const volatile unsigned int ELSR;   // [Edge/Level Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083259)
-    const unsigned int _Reserved10;     // Reserve 4 bytes
-    volatile unsigned int FELLSR;       // [Falling Edge/Low Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083442)
-    volatile unsigned int REHLSR;       // [Rising Edge/ High Level Select Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083626)
-    const volatile unsigned int FRLHSR; // [Fall/Rise - Low/High Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083809)
-    const unsigned int _Reserved11;     // Reserve 4 bytes
-    const volatile unsigned int LOCKSR; // [Lock Status](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1083993)
-    volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100105)
-    const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1100323)
-};
-
-#define PIOD ((struct Piod *)0x400E1400) // [Parallel Input/Output Controller D](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1153743)
-
 #define PIOD_PER    (*(volatile unsigned int *)0x400E1400)       // [PIO Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076654)
 #define PIOD_PDR    (*(volatile unsigned int *)0x400E1404)       // [PIO Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1076837)
 #define PIOD_PSR    (*(const volatile unsigned int *)0x400E1408) // [PIO Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G22.1077021)
@@ -17035,15 +15442,6 @@ struct Piod // [Parallel Input/Output Controller D](https://code.fbi.h-da.de/ein
 #define PIOD_WPSR_WPVS          0x00000001                // Write Protect Violation Status
 #define PIOD_WPSR_WPVSRC(value) (((value) & 0xFFFF) << 8) // Write Protect Violation Source
 
-struct Rstc // [Reset Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-{
-    volatile unsigned int CR;       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1078642)
-    const volatile unsigned int SR; // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1078834)
-    volatile unsigned int MR;       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1079086)
-};
-
-#define RSTC ((struct Rstc *)0x400E1A00) // [Reset Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1068528)
-
 #define RSTC_CR (*(volatile unsigned int *)0x400E1A00)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1078642)
 #define RSTC_SR (*(const volatile unsigned int *)0x400E1A04) // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1078834)
 #define RSTC_MR (*(volatile unsigned int *)0x400E1A08)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G4.1079086)
@@ -17066,18 +15464,6 @@ struct Rstc // [Reset Controller](https://code.fbi.h-da.de/eingebettete-systeme/
 #define RSTC_MR_URSTIEN      0x00000010             // User Reset Interrupt Enable
 #define RSTC_MR_ERSTL(value) (((value) & 0xF) << 8) // External Reset Length
 #define RSTC_MR_KEY_PASSWD   0xA5000000             // Writing any other value in this field aborts the write operation.Always reads as 0
-
-struct Supc // [Supply Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1075397)
-{
-    volatile unsigned int CR;       // [Supply Controller Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1085909)
-    volatile unsigned int SMMR;     // [Supply Controller Supply Monitor Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1086099)
-    volatile unsigned int MR;       // [Supply Controller Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1086437)
-    volatile unsigned int WUMR;     // [Supply Controller Wake-up Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1086633)
-    volatile unsigned int WUIR;     // [Supply Controller Wake-up Inputs Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1086926)
-    const volatile unsigned int SR; // [Supply Controller Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1087114)
-};
-
-#define SUPC ((struct Supc *)0x400E1A10) // [Supply Controller](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1075397)
 
 #define SUPC_CR   (*(volatile unsigned int *)0x400E1A10)       // [Supply Controller Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1085909)
 #define SUPC_SMMR (*(volatile unsigned int *)0x400E1A14)       // [Supply Controller Supply Monitor Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G8.1086099)
@@ -17250,16 +15636,6 @@ struct Supc // [Supply Controller](https://code.fbi.h-da.de/eingebettete-systeme
 #define SUPC_SR_WKUPIS15_DIS    0x00000000 // the corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event
 #define SUPC_SR_WKUPIS15_EN     0x80000000 // the corresponding wake-up input was active at the time the debouncer triggered a wake-up event
 
-struct Rtt // [Real-time Timer](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1157634)
-{
-    volatile unsigned int MR;       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1091007)
-    volatile unsigned int AR;       // [Alarm Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1101198)
-    const volatile unsigned int VR; // [Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1091378)
-    const volatile unsigned int SR; // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1091560)
-};
-
-#define RTT ((struct Rtt *)0x400E1A30) // [Real-time Timer](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1157634)
-
 #define RTT_MR (*(volatile unsigned int *)0x400E1A30)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1091007)
 #define RTT_AR (*(volatile unsigned int *)0x400E1A34)       // [Alarm Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1101198)
 #define RTT_VR (*(const volatile unsigned int *)0x400E1A38) // [Value Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G5.1091378)
@@ -17276,15 +15652,6 @@ struct Rtt // [Real-time Timer](https://code.fbi.h-da.de/eingebettete-systeme/ar
 
 #define RTT_SR_ALMS   0x00000001 // Real-time Alarm Status
 #define RTT_SR_RTTINC 0x00000002 // Real-time Timer Increment
-
-struct Wdt // [Watchdog Timer](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1073616)
-{
-    volatile unsigned int CR;       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1073732)
-    volatile unsigned int MR;       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1075017)
-    const volatile unsigned int SR; // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1074121)
-};
-
-#define WDT ((struct Wdt *)0x400E1A50) // [Watchdog Timer](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1073616)
 
 #define WDT_CR (*(volatile unsigned int *)0x400E1A50)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1073732)
 #define WDT_MR (*(volatile unsigned int *)0x400E1A54)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G7.1075017)
@@ -17304,26 +15671,6 @@ struct Wdt // [Watchdog Timer](https://code.fbi.h-da.de/eingebettete-systeme/ard
 
 #define WDT_SR_WDUNF 0x00000001 // Watchdog Underflow
 #define WDT_SR_WDERR 0x00000002 // Watchdog Error
-
-struct Rtc // [Real-time Clock](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1087860)
-{
-    volatile unsigned int CR;          // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1088329)
-    volatile unsigned int MR;          // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1088589)
-    volatile unsigned int TIMR;        // [Time Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1089202)
-    volatile unsigned int CALR;        // [Calendar Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1089398)
-    volatile unsigned int TIMALR;      // [Time Alarm Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1089597)
-    volatile unsigned int CALALR;      // [Calendar Alarm Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1089800)
-    const volatile unsigned int SR;    // [Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1089995)
-    volatile unsigned int SCCR;        // [Status Clear Command Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1090194)
-    volatile unsigned int IER;         // [Interrupt Enable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1090390)
-    volatile unsigned int IDR;         // [Interrupt Disable Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1090586)
-    const volatile unsigned int IMR;   // [Interrupt Mask Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1090783)
-    const volatile unsigned int VER;   // [Valid Entry Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1090980)
-    const unsigned int _Reserved1[45]; // Reserve 180 bytes
-    volatile unsigned int WPMR;        // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1118077)
-};
-
-#define RTC ((struct Rtc *)0x400E1A60) // [Real-time Clock](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1087860)
 
 #define RTC_CR     (*(volatile unsigned int *)0x400E1A60)       // [Control Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1088329)
 #define RTC_MR     (*(volatile unsigned int *)0x400E1A64)       // [Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G6.1088589)
@@ -17417,13 +15764,6 @@ struct Rtc // [Real-time Clock](https://code.fbi.h-da.de/eingebettete-systeme/ar
 
 #define RTC_WPMR_WPEN         0x00000001 // Write Protect Enable
 #define RTC_WPMR_WPKEY_PASSWD 0x52544300 // Writing any other value in this field aborts the write operation of the WPEN bit.Always reads as 0
-
-struct Sys // [General Purpose Backup Registers](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G9.1075372)
-{
-    volatile unsigned int GPBR[8]; // [General Purpose Backup Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G9.1075487)
-};
-
-#define SYS ((struct Sys *)0x400E1A90) // [General Purpose Backup Registers](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G9.1075372)
 
 #define GPBR_GPBR0 (*(volatile unsigned int *)0x400E1A94) // [General Purpose Backup Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G9.1075487)
 #define GPBR_GPBR1 (*(volatile unsigned int *)0x400E1A94) // [General Purpose Backup Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G9.1075487)

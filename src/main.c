@@ -12,7 +12,6 @@
  * FILE: main.c
  * CONTENTS: main loop
  */
-
 #include <serial.h>
 #include <state.h>
 #include <menu.h>
