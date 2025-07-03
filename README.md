@@ -8,24 +8,25 @@ git clone https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/ws2025.git
 code ws2025
 ```
 ### VSCode Tasks 
-[Link zur Anleitung für VSCode Tasks](https://code.visualstudio.com/docs/debugtest/tasks)
-
 - **OpenOCD**: Startet automatisch. Muss neu gestartet werden, wenn die Verbindung zur Hardware unterbrochen wurde.
 - **Minicom**: Dient zur Kommunikation über die serielle Schnittstelle.
 
+[Link zur Anleitung für VSCode Tasks](https://code.visualstudio.com/docs/debugtest/tasks)
+
 ### Debugging
 Für das Debugging wird der GNU Debugger (gdb) verwendet.
+
 [Link zur Anleitung für VSCode Debugging](https://code.visualstudio.com/docs/debugtest/debugging)
 
 ### Source Controll
-[Link zur Anleitung für VSCode SourceControl](https://code.visualstudio.com/docs/sourcecontrol/overview)
-
 Um dein eigenes Repository zu verknüpfen, kannst du das Remote-Repository wie folgt setzen:
 
 ```bash
 git remote set-url origin <Link zu Ihrem Repository>
 ```
 **Hinweis**: Ersetze `<Link zu Ihrem Repository>` durch die tatsächliche URL deines eigenen Git-Repos.
+
+[Link zur Anleitung für VSCode SourceControl](https://code.visualstudio.com/docs/sourcecontrol/overview)
 
 ## Remote-Verbindung zum Auto
 Das Passwort wird im entsprechenden Praktikum bereitgestellt (bei beiden Verbindungen identisch).
