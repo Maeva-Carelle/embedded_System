@@ -7,6 +7,9 @@ Zunächst muss das Projekt-Repository geklont und anschließend in Visual Studio
 git clone https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/ws2025.git
 code ws2025
 ```
+
+[Link zur Anleitung für VSCode](https://code.visualstudio.com/docs/getstarted/getting-started)
+
 ### VSCode Tasks 
 - **OpenOCD**: Startet automatisch. Muss neu gestartet werden, wenn die Verbindung zur Hardware unterbrochen wurde.
 - **Minicom**: Dient zur Kommunikation über die serielle Schnittstelle.
