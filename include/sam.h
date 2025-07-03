@@ -10690,7 +10690,7 @@ struct Pmc // [Power Management Controller](https://code.fbi.h-da.de/eingebettet
     const unsigned int _Reserved10[26]; // Reserve 104 bytes
     volatile unsigned int WPMR;         // [Write Protect Mode Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1176768)
     const volatile unsigned int WPSR;   // [Write Protect Status Register](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090494)
-    const unsigned int _Reserved11[5];  // Reserve 20 bytes
+    const unsigned int _Reserved11[6];  // Reserve 20 bytes
     volatile unsigned int PCER1;        // [Peripheral Clock Enable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090731)
     volatile unsigned int PCDR1;        // [Peripheral Clock Disable Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1090921)
     const volatile unsigned int PCSR1;  // [Peripheral Clock Status Register 1](https://code.fbi.h-da.de/eingebettete-systeme/arduino-due/cmsis/-/raw/main/docs/datasheet.pdf#nameddest=G19.1091109)
