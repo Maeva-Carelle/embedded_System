@@ -15,7 +15,7 @@
             "svdPath": "${workspaceFolder}/ATSAM3X8E.svd",
             "postRemoteConnectCommands": [
                 {
-                    "text": "monitor reset init"
+                    "text": "monitor soft_reset_halt"
                 },
                 {
                     "text": "load"
