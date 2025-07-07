@@ -38,3 +38,10 @@ Das Passwort wird im entsprechenden Praktikum bereitgestellt (bei beiden Verbind
 2. Mit dem WLAN-Hotspot verbinden (**SSID**: `escarpi5[Autofarbe]` z. B. `escarpi5orange`)
 3. Zwei SSH-Verbindungen aufbauen: `ssh escarpi5@10.42.0.1`
 4. Auf dem Fahrzeug entsprechende Skripte zum Starten von Minicom und OpenOCD ausführen: `./start_openocd_due.sh` und `./start_minicom.sh`
+
+<details>
+<summary>Bilder zum Auto</summary>
+![Car](docs/car.webp)
+![Car](docs/car2.webp)
+</details>
+
