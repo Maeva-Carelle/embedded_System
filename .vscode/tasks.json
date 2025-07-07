@@ -28,11 +28,16 @@
             "group": "build"
         },
         {
-            "label": "Minicom",
+            "label": "Minicom (ACM0)",
             "type": "shell",
             "command": "minicom -D /dev/ttyACM0",
             "problemMatcher": [],
-            "group": "build"
+        },
+          {
+            "label": "Minicom (ACM1)",
+            "type": "shell",
+            "command": "minicom -D /dev/ttyACM1",
+            "problemMatcher": [],
         }
     ]
 }
