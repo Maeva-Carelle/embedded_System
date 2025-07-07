@@ -14,9 +14,9 @@
             "miDebuggerPath": "arm-none-eabi-gdb",
             "svdPath": "${workspaceFolder}/ATSAM3X8E.svd",
             "postRemoteConnectCommands": [
-                {
-                    "text": "monitor soft_reset_halt"
-                },
+                // {
+                //     "text": "monitor soft_reset_halt"
+                // },
                 {
                     "text": "load"
                 }

@@ -50,7 +50,7 @@ char buffer[1000];
 
 void menu_init(void)
 {
-    while (serial_transmit_string(menu, sizeof(menu)))
+    while (!serial_transmit_string(menu, sizeof(menu)))
     {
     }
 }

@@ -14,94 +14,6 @@
       "include",
       "-c",
       "-o",
-      "build/start.o",
-      "src/start.c"
-    ],
-    "directory": "/home/dh/ws2025",
-    "file": "/home/dh/ws2025/src/start.c",
-    "output": "/home/dh/ws2025/build/start.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/exception.o",
-      "src/exception.c"
-    ],
-    "directory": "/home/dh/ws2025",
-    "file": "/home/dh/ws2025/src/exception.c",
-    "output": "/home/dh/ws2025/build/exception.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/memory.o",
-      "src/memory.c"
-    ],
-    "directory": "/home/dh/ws2025",
-    "file": "/home/dh/ws2025/src/memory.c",
-    "output": "/home/dh/ws2025/build/memory.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/snprintf.o",
-      "src/snprintf.c"
-    ],
-    "directory": "/home/dh/ws2025",
-    "file": "/home/dh/ws2025/src/snprintf.c",
-    "output": "/home/dh/ws2025/build/snprintf.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
       "build/main.o",
       "src/main.c"
     ],
@@ -174,6 +86,94 @@
     "directory": "/home/dh/ws2025",
     "file": "/home/dh/ws2025/src/menu.c",
     "output": "/home/dh/ws2025/build/menu.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/start.o",
+      "src/start.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/start.c",
+    "output": "/home/dh/ws2025/build/start.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/exception.o",
+      "src/exception.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/exception.c",
+    "output": "/home/dh/ws2025/build/exception.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/memory.o",
+      "src/memory.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/memory.c",
+    "output": "/home/dh/ws2025/build/memory.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/snprintf.o",
+      "src/snprintf.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/snprintf.c",
+    "output": "/home/dh/ws2025/build/snprintf.o"
   },
   {
     "arguments": [

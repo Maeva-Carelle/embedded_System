@@ -30,7 +30,7 @@ bool serial_receive_char(char *c)
 inline bool serial_transmit_ready(void)
 {
 #if TRANSMIT_BLOCKING
-    return USART1_CSR & USART1_CSR_RXRDY;
+    return USART1_CSR & USART1_CSR_TXRDY;
 #else
     return USART1_CSR & USART1_CSR_ENDTX;
 #endif
