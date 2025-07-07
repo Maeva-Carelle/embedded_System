@@ -14,34 +14,12 @@
       "include",
       "-c",
       "-o",
-      "build/matrix.o",
-      "src/matrix.c"
-    ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/matrix.c",
-    "output": "/home/dh/Documents/ss2025/build/matrix.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
       "build/start.o",
       "src/start.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/start.c",
-    "output": "/home/dh/Documents/ss2025/build/start.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/start.c",
+    "output": "/home/dh/ws2025/build/start.o"
   },
   {
     "arguments": [
@@ -61,9 +39,75 @@
       "build/exception.o",
       "src/exception.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/exception.c",
-    "output": "/home/dh/Documents/ss2025/build/exception.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/exception.c",
+    "output": "/home/dh/ws2025/build/exception.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/memory.o",
+      "src/memory.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/memory.c",
+    "output": "/home/dh/ws2025/build/memory.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/snprintf.o",
+      "src/snprintf.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/snprintf.c",
+    "output": "/home/dh/ws2025/build/snprintf.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/main.c",
+    "output": "/home/dh/ws2025/build/main.o"
   },
   {
     "arguments": [
@@ -83,9 +127,9 @@
       "build/serial.o",
       "src/serial.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/serial.c",
-    "output": "/home/dh/Documents/ss2025/build/serial.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/serial.c",
+    "output": "/home/dh/ws2025/build/serial.o"
   },
   {
     "arguments": [
@@ -105,9 +149,31 @@
       "build/state.o",
       "src/state.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/state.c",
-    "output": "/home/dh/Documents/ss2025/build/state.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/state.c",
+    "output": "/home/dh/ws2025/build/state.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/menu.o",
+      "src/menu.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/menu.c",
+    "output": "/home/dh/ws2025/build/menu.o"
   },
   {
     "arguments": [
@@ -127,9 +193,9 @@
       "build/clock.o",
       "src/clock.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/clock.c",
-    "output": "/home/dh/Documents/ss2025/build/clock.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/clock.c",
+    "output": "/home/dh/ws2025/build/clock.o"
   },
   {
     "arguments": [
@@ -149,9 +215,9 @@
       "build/sonic.o",
       "src/sonic.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/sonic.c",
-    "output": "/home/dh/Documents/ss2025/build/sonic.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/sonic.c",
+    "output": "/home/dh/ws2025/build/sonic.o"
   },
   {
     "arguments": [
@@ -171,9 +237,31 @@
       "build/led.o",
       "src/led.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/led.c",
-    "output": "/home/dh/Documents/ss2025/build/led.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/led.c",
+    "output": "/home/dh/ws2025/build/led.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/motion.o",
+      "src/motion.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/motion.c",
+    "output": "/home/dh/ws2025/build/motion.o"
   },
   {
     "arguments": [
@@ -193,8 +281,30 @@
       "build/drive.o",
       "src/drive.c"
     ],
-    "directory": "/home/dh/Documents/ss2025",
-    "file": "/home/dh/Documents/ss2025/src/drive.c",
-    "output": "/home/dh/Documents/ss2025/build/drive.o"
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/drive.c",
+    "output": "/home/dh/ws2025/build/drive.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/matrix.o",
+      "src/matrix.c"
+    ],
+    "directory": "/home/dh/ws2025",
+    "file": "/home/dh/ws2025/src/matrix.c",
+    "output": "/home/dh/ws2025/build/matrix.o"
   }
 ]

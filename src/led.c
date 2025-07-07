@@ -26,6 +26,7 @@
 static bool led_get(void)
 {
     // TODO
+    return false;
 }
 
 // turn on/off LED

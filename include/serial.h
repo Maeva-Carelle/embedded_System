@@ -19,6 +19,8 @@
 #include <stdbool.h>
 #include <constants.h>
 
+#define TRANSMIT_BLOCKING 1
+
 /*
  * receiving and transmitting characters
  * character: character to be sent

@@ -19,11 +19,10 @@
 
 void motion_loop(void)
 {
-    static struct Sample last_sample;
+    // static struct Sample last_sample;
     if (value.sonic.new)
     {
         // TODO
-
-        last_sample = value.sonic;
+        // last_sample = value.sonic;
     }
 }

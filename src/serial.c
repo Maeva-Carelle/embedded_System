@@ -14,8 +14,8 @@
  *           minicom via USART
  */
 
-#include <serial.h>
 #include <sam.h>
+#include <serial.h>
 
 bool serial_receive_char(char *c)
 {
@@ -27,19 +27,30 @@ bool serial_receive_char(char *c)
     return false;
 }
 
-inline bool serial_transmit_ready(void) {
+inline bool serial_transmit_ready(void)
+{
+#if TRANSMIT_BLOCKING
+    return USART1_CSR & USART1_CSR_RXRDY;
+#else
     return USART1_CSR & USART1_CSR_ENDTX;
-} 
+#endif
+}
 
 bool serial_transmit_string(const char *str, unsigned int n)
 {
-    if (serial_transmit_ready())
+    if (!serial_transmit_ready())
+        return false;
+#if TRANSMIT_BLOCKING
+    for (unsigned int i = 0; i < n; i++)
     {
-        USART1_TPR = (unsigned int)str;
-        USART1_TCR = n;
-        return true;
+        USART1_THR = str[i];
+        while (!serial_transmit_ready());
     }
-    return false;
+#else
+    USART1_TPR = (unsigned int)str;
+    USART1_TCR = n;
+#endif
+    return true;
 }
 
 void serial_init(void)
