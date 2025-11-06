@@ -23,14 +23,14 @@
 static unsigned char buffer[] = {[0 ... 16] = 0};
 
 #define MATRIX_ADDR 0x70
-#define TWI_MATRIX TWI1
+#define TWI_MATRIX 1
 #define LAB_NUMBER 12 
 
 
 static bool matrix_ready()
 {
 
-    return (TWI_MATRIX->TWI_SR & TWI_SR_TXRDY);
+    return (TWI1_SR & TWI1_SR_TXRDY);
     // TODO
    // return false;
 }
@@ -41,29 +41,36 @@ static bool matrix_write(const unsigned char *buf, unsigned int n)
     if (!buf || n == 0) return false;
 
     // attendre fin transaction précédente
-    while (!(TWI_MATRIX->TWI_SR & TWI_SR_TXCOMP))
+        //TODO: STOPS HERE
+
+    while (!(TWI0_SR & TWI1_SR_TXCOMP))
         ;
 
     // config écriture vers adresse 0x70
-    TWI_MATRIX->TWI_MMR = 
-        TWI_MMR_DADR(MATRIX_ADDR) |
-        TWI_MMR_MREAD(0); // write
+    TWI1_MMR = 
+        TWI1_MMR_DADR(MATRIX_ADDR) |
+        TWI1_MMR_MREAD; // write
 
     for (unsigned i = 0; i < n; i++) {
 
         // attendre que THR soit prêt
-        while (!(TWI_MATRIX->TWI_SR & TWI_SR_TXRDY)) {
-            if (TWI_MATRIX->TWI_SR & TWI_SR_NACK) return false;
+
+            //TODO: STOPS HERE
+
+        while (!(TWI1_SR & TWI1_SR_TXRDY)) {
+            if (TWI1_SR & TWI1_SR_NACK) return false;
         }
 
-        TWI_MATRIX->TWI_THR = TWI_THR_TXDATA(buf[i]);  // envoyer octet
+        TWI1_THR = TWI1_THR_TXDATA(buf[i]);  // envoyer octet
 
         if (i == n - 1)
-            TWI_MATRIX->TWI_CR = TWI_CR_STOP;          // STOP sur dernier byte
+            TWI1_CR = TWI1_CR_STOP;          // STOP sur dernier byte
     }
 
     // attendre STOP envoyé
-    while (!(TWI_MATRIX->TWI_SR & TWI_SR_TXCOMP))
+
+    //TODO: STOPS HERE
+    while (!(TWI1_SR & TWI1_SR_TXCOMP))
         ;
 
     return true;
@@ -113,26 +120,26 @@ void matrix_init(void)
 
      // --- Initialisation TWI (obligatoire avant l'init de la matrice) ---
 #if (ID_TWI1 < 32)
-    PMC->PMC_PCER0 = (1u << ID_TWI1);   // activer horloge TWI1
+    PMC_PCER0 = (1u << 23);   // activer horloge TWI1
 #else
     PMC->PMC_PCER1 = (1u << (ID_TWI1 - 32));
 #endif
 
-    TWI_MATRIX->TWI_CR = TWI_CR_SWRST;  // reset TWI
-    (void)TWI_MATRIX->TWI_RHR;          // flush
-    TWI_MATRIX->TWI_CR = TWI_CR_MSEN;   // mode maître
-    TWI_MATRIX->TWI_CR = TWI_CR_SVDIS;  // désactiver mode esclave
+    TWI1_CR = TWI1_CR_SWRST;  // reset TWI
+    (void)TWI1_RHR;          // flush
+    TWI1_CR = TWI1_CR_MSEN;   // mode maître
+    TWI1_CR = TWI1_CR_SVDIS;  // désactiver mode esclave
 
     // régler fréquence I2C ≈ 100 kHz
-    uint32_t mck = SystemCoreClock;
+    uint32_t mck = 84000000;
     uint32_t cldiv = (mck / (2 * 100000)) - 3;
     uint32_t ckdiv = 0;
     while (cldiv > 255) { cldiv >>= 1; ckdiv++; }
 
-    TWI_MATRIX->TWI_CWGR =
-        TWI_CWGR_CLDIV(cldiv) |
-        TWI_CWGR_CHDIV(cldiv) |
-        TWI_CWGR_CKDIV(ckdiv);
+    TWI1_CWGR =
+        TWI1_CWGR_CLDIV(cldiv) |
+        TWI1_CWGR_CHDIV(cldiv) |
+        TWI1_CWGR_CKDIV(ckdiv);
 
     // TODO
 
