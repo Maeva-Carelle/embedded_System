@@ -23,14 +23,14 @@
 static unsigned char buffer[] = {[0 ... 16] = 0};
 
 #define MATRIX_ADDR 0x70
-#define TWI_MATRIX 1
+#define TWI_MATRIX 0
 #define LAB_NUMBER 12 
 
 
 static bool matrix_ready()
 {
 
-    return (TWI1_SR & TWI1_SR_TXRDY);
+    return (TWI0_SR & TWI0_SR_TXRDY);
     // TODO
    // return false;
 }
@@ -43,13 +43,13 @@ static bool matrix_write(const unsigned char *buf, unsigned int n)
     // attendre fin transaction précédente
         //TODO: STOPS HERE
 
-    while (!(TWI0_SR & TWI1_SR_TXCOMP))
+    while (!(TWI0_SR & TWI0_SR_TXCOMP))
         ;
 
     // config écriture vers adresse 0x70
-    TWI1_MMR = 
-        TWI1_MMR_DADR(MATRIX_ADDR) |
-        TWI1_MMR_MREAD; // write
+    TWI0_MMR = 
+        TWI0_MMR_DADR(MATRIX_ADDR) |
+        TWI0_MMR_MREAD; // write
 
     for (unsigned i = 0; i < n; i++) {
 
@@ -57,20 +57,20 @@ static bool matrix_write(const unsigned char *buf, unsigned int n)
 
             //TODO: STOPS HERE
 
-        while (!(TWI1_SR & TWI1_SR_TXRDY)) {
-            if (TWI1_SR & TWI1_SR_NACK) return false;
+        while (!(TWI0_SR & TWI0_SR_TXRDY)) {
+            if (TWI0_SR & TWI0_SR_NACK) return false;
         }
 
-        TWI1_THR = TWI1_THR_TXDATA(buf[i]);  // envoyer octet
+        TWI0_THR = TWI0_THR_TXDATA(buf[i]);  // envoyer octet
 
         if (i == n - 1)
-            TWI1_CR = TWI1_CR_STOP;          // STOP sur dernier byte
+            TWI0_CR = TWI0_CR_STOP;          // STOP sur dernier byte
     }
 
     // attendre STOP envoyé
 
     //TODO: STOPS HERE
-    while (!(TWI1_SR & TWI1_SR_TXCOMP))
+    while (!(TWI0_SR & TWI0_SR_TXCOMP))
         ;
 
     return true;
@@ -117,18 +117,20 @@ static bool matrix_distance(int dist)
 
 void matrix_init(void)
 {
-
      // --- Initialisation TWI (obligatoire avant l'init de la matrice) ---
-#if (ID_TWI1 < 32)
-    PMC_PCER0 = (1u << 23);   // activer horloge TWI1
+#if (ID_TWI0 < 32)
+    PMC_PCER0 = (1u << 22);   // activer horloge TWI0
 #else
-    PMC->PMC_PCER1 = (1u << (ID_TWI1 - 32));
+    PMC->PMC_PCER1 = (1u << (ID_TWI0 - 32));
 #endif
 
-    TWI1_CR = TWI1_CR_SWRST;  // reset TWI
-    (void)TWI1_RHR;          // flush
-    TWI1_CR = TWI1_CR_MSEN;   // mode maître
-    TWI1_CR = TWI1_CR_SVDIS;  // désactiver mode esclave
+    // Add delay after reset
+    TWI0_CR = TWI0_CR_SWRST;  // reset TWI
+    for (volatile int i = 0; i < 1000; i++);  // Small delay after reset
+    (void)TWI0_RHR;          // flush
+    
+    TWI0_CR = TWI0_CR_MSEN;   // mode maître
+    TWI0_CR = TWI0_CR_SVDIS;  // désactiver mode esclave
 
     // régler fréquence I2C ≈ 100 kHz
     uint32_t mck = 84000000;
@@ -136,12 +138,10 @@ void matrix_init(void)
     uint32_t ckdiv = 0;
     while (cldiv > 255) { cldiv >>= 1; ckdiv++; }
 
-    TWI1_CWGR =
-        TWI1_CWGR_CLDIV(cldiv) |
-        TWI1_CWGR_CHDIV(cldiv) |
-        TWI1_CWGR_CKDIV(ckdiv);
-
-    // TODO
+    TWI0_CWGR =
+        TWI0_CWGR_CLDIV(cldiv) |
+        TWI0_CWGR_CHDIV(cldiv) |
+        TWI0_CWGR_CKDIV(ckdiv);
 
     unsigned char init_sequence[] = {
         0x21, // internal system clock enable
@@ -150,10 +150,26 @@ void matrix_init(void)
         0x81, // blinking set
     };
 
-    for (unsigned int i = 0; i < sizeof(init_sequence); i++)
-        while (!matrix_write(init_sequence + i, 1));
+    // Modified initialization loop with retries
+    for (unsigned int i = 0; i < sizeof(init_sequence); i++) {
+        int retries = 10;
+        while (!matrix_write(init_sequence + i, 1) && retries-- > 0) {
+            // Add small delay between retries
+            for (volatile int j = 0; j < 1000; j++);
+        }
+        if (retries <= 0) {
+            // Handle initialization error (e.g., set an error flag)
+            break;
+        }
+    }
 
-    while (!matrix_write(buffer, sizeof(buffer)));
+    // Initialize display with empty buffer
+    for (int retries = 10; retries > 0; retries--) {
+        if (matrix_write(buffer, sizeof(buffer))) {
+            break;
+        }
+        for (volatile int j = 0; j < 1000; j++); // Delay between retries
+    }
 }
 
 void matrix_loop(void)
