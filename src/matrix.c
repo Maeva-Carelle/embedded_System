@@ -156,25 +156,37 @@ void matrix_loop(void)
     }
     else{
     unsigned char buffer[17] = {0};
-    buffer[0] = 0x00;  // adresse de départ RAM du HT16K33
+    buffer[0] = 0x00;  // Start at address 0x00
 
-    // Modèle du chiffre "5"
-    const uint8_t digit5[8] = {
-        0xFF, 0x80, 0xFE,  0x01,  0x01,  0xFE,  0x00,  0x00   
+    // Define patterns for digits 0-9 (8x8)
+    const uint8_t digits[10][8] = {
+        {0x3C, 0x42, 0x42, 0x42, 0x42, 0x42, 0x3C, 0x00}, // 0
+        {0x08, 0x18, 0x28, 0x08, 0x08, 0x08, 0x3E, 0x00}, // 1
+        {0x3C, 0x42, 0x02, 0x0C, 0x30, 0x40, 0x7E, 0x00}, // 2
+        {0x3C, 0x42, 0x02, 0x1C, 0x02, 0x42, 0x3C, 0x00}, // 3
+        {0x04, 0x0C, 0x14, 0x24, 0x7E, 0x04, 0x04, 0x00}, // 4
+        {0x7E, 0x40, 0x7C, 0x02, 0x02, 0x42, 0x3C, 0x00}, // 5
+        {0x1C, 0x20, 0x40, 0x7C, 0x42, 0x42, 0x3C, 0x00}, // 6
+        {0x7E, 0x02, 0x04, 0x08, 0x10, 0x10, 0x10, 0x00}, // 7
+        {0x3C, 0x42, 0x42, 0x3C, 0x42, 0x42, 0x3C, 0x00}, // 8
+        {0x3C, 0x42, 0x42, 0x3E, 0x02, 0x04, 0x38, 0x00}  // 9
     };
 
-    // Copier le motif dans le buffer de la matrice
+    // Ensure LAB_NUMBER is within valid range (0-9)
+    int number = LAB_NUMBER % 10;
+
+    // Copy the digit pattern to the buffer
     for (int y = 0; y < 8; y++) {
         for (int x = 0; x < 8; x++) {
-            if (digit5[y] & (1 << (7 - x))) {
-                int idx = 1 + x * 2;        // chaque colonne devient une "ligne mémoire"
-                buffer[idx] |= (1 << y); // orientation vers le haut
+            if (digits[number][y] & (1 << (7 - x))) {
+                int idx = 1 + x * 2;
+                buffer[idx] |= (1 << y);
             }
         }
     }
-    // Envoyer à la matrice via DMA
 
-        matrix_write(buffer, sizeof(buffer));
+    // Send to matrix
+    matrix_write(buffer, sizeof(buffer));
 
     }
 
