@@ -23,55 +23,41 @@
 static unsigned char buffer[] = {[0 ... 16] = 0};
 
 #define MATRIX_ADDR 0x70
-#define TWI_MATRIX 0
-#define LAB_NUMBER 12 
+#define TWI_MATRIX 1
+#define LAB_NUMBER 5
+#
 
 
-static bool matrix_ready()
-{
-
-    return (TWI0_SR & TWI0_SR_TXRDY);
-    // TODO
-   // return false;
+// transfer status, returns whether is matrix ready for new transfer
+bool matrix_ready(){
+    return TWI1_SR & TWI1_SR_TXCOMP;
 }
 
-static bool matrix_write(const unsigned char *buf, unsigned int n)
+
+// transfer content consisting of n characters to matrix using DMA
+static bool matrix_write(const unsigned char *content, unsigned int n)
 {
-    // TODO
-    if (!buf || n == 0) return false;
+    if (!matrix_ready() || !content || n == 0)
+        return false;
 
-    // attendre fin transaction précédente
-        //TODO: STOPS HERE
+    // Adresse esclave (pas de lecture)
+    TWI1_MMR = TWI1_MMR_DADR(MATRIX_ADDR) | TWI1_MMR_IADRSZ_NONE;
 
-    while (!(TWI0_SR & TWI0_SR_TXCOMP))
+    // Charger le buffer dans le DMA (PDC)
+    TWI1_TPR = (uint32_t)content; // pointeur de départ
+    TWI1_TCR = n;                 // nombre d’octets
+
+    // Lancer la transmission (START + STOP)
+    TWI1_CR = TWI1_CR_START | TWI1_CR_STOP;
+
+    // Activer le canal TX du PDC
+    //TWI1_PTCR = PERIPH_PTCR_TXTEN;
+    // Attendre la fin complète de la transmission
+    while (!(TWI1_SR & TWI1_SR_TXCOMP))
         ;
 
-    // config écriture vers adresse 0x70
-    TWI0_MMR = 
-        TWI0_MMR_DADR(MATRIX_ADDR) |
-        TWI0_MMR_MREAD; // write
-
-    for (unsigned i = 0; i < n; i++) {
-
-        // attendre que THR soit prêt
-
-            //TODO: STOPS HERE
-
-        while (!(TWI0_SR & TWI0_SR_TXRDY)) {
-            if (TWI0_SR & TWI0_SR_NACK) return false;
-        }
-
-        TWI0_THR = TWI0_THR_TXDATA(buf[i]);  // envoyer octet
-
-        if (i == n - 1)
-            TWI0_CR = TWI0_CR_STOP;          // STOP sur dernier byte
-    }
-
-    // attendre STOP envoyé
-
-    //TODO: STOPS HERE
-    while (!(TWI0_SR & TWI0_SR_TXCOMP))
-        ;
+    // Désactiver le canal TX après transfert
+    //TWI1_PTCR = PERIPH_PTCR_TXTDIS;
 
     return true;
 }
@@ -81,138 +67,112 @@ static bool matrix_distance(int dist)
     if (!matrix_ready())
         return false;
 
-    /*
-     * Beispiel
-     * Nur jeder zweiter Eintrag wird auf der Matrix angezeigt.
-     * Der Kontroller ist für zwei Matrizen ausgelegt.
-     */
-   /* for (unsigned int i = 0; i < 8; i++)
-    {
-        buffer[1 + i * 2] |= 1 << i;
-    }
-*/
+    // Clear the buffer
+    memset(buffer, 0, sizeof(buffer));
+    buffer[0] = 0x00;  // Start address for display RAM
 
-// clear écran
-    buffer[0] = 0x00;
-    for (int i = 1; i < sizeof(buffer); i++)
-        buffer[i] = 0;
-
-    // convertir dist en niveau 0..8
-    int level = dist / 5;      // 1 niveau tous les 5 cm
-    if (level > 8) level = 8;
+    // Convert distance to a level (0-8)
+    int level = (dist + 2) / 5;  // Each level represents ~5cm
     if (level < 0) level = 0;
+    if (level > 8) level = 8;
 
-    // allumer colonnes 0..level
+    // Fill the buffer based on the distance level
     for (int x = 0; x < level; x++) {
         for (int y = 0; y < 8; y++) {
+            // Each column is represented by two bytes (for two displays)
+            // We'll use the first display (even indices)
             int idx = 1 + y * 2;
-            buffer[idx] |= (1 << x);
+            buffer[idx] |= (1 << x);  // Set the bit for this column
         }
     }
-    // TODO
 
-    matrix_write(buffer, sizeof(buffer));
-    return true;
+    return matrix_write(buffer, sizeof(buffer));
 }
+
 
 void matrix_init(void)
 {
+
      // --- Initialisation TWI (obligatoire avant l'init de la matrice) ---
-#if (ID_TWI0 < 32)
-    PMC_PCER0 = (1u << 22);   // activer horloge TWI0
-#else
-    PMC->PMC_PCER1 = (1u << (ID_TWI0 - 32));
-#endif
+    PMC_PCER0 = (1u << 23);   // activer horloge TWI1
+    PIOB_OER = PIOB_OER_P12 | PIOB_OER_P13;
+    PIOB_SODR = PIOB_OER_P13;
+    PIOB_CODR = PIOB_OER_P12;
+    PIOB_PER = PIOB_OER_P12 | PIOB_OER_P13;
 
-    // Add delay after reset
-    TWI0_CR = TWI0_CR_SWRST;  // reset TWI
-    for (volatile int i = 0; i < 1000; i++);  // Small delay after reset
-    (void)TWI0_RHR;          // flush
+
+    // disable DMA and reset TWI
+    TWI1_PTCR = TWI1_PTCR_RXTDIS | TWI1_PTCR_TXTDIS;
+    TWI1_CR = TWI1_CR_SWRST;
+
+    // configure waveform, enable I2C master mode
+    TWI1_CWGR = TWI1_CWGR_CKDIV(5) |
+    TWI1_CWGR_CHDIV(13) | TWI1_CWGR_CLDIV(13);
+    TWI1_MMR = TWI1_MMR_IADRSZ_NONE | TWI1_MMR_DADR(0x70);
+    TWI1_CR = TWI1_CR_MSEN;
+
     
-    TWI0_CR = TWI0_CR_MSEN;   // mode maître
-    TWI0_CR = TWI0_CR_SVDIS;  // désactiver mode esclave
+        // enable DMA and interrupt
+    TWI1_TPR = 0;
+    TWI1_TCR = 0;
+    TWI1_PTCR = TWI1_PTCR_RXTEN | TWI1_PTCR_TXTEN;
+    NVIC->ISER[0] |= 1 << TWI1_ID; 
 
-    // régler fréquence I2C ≈ 100 kHz
-    uint32_t mck = 84000000;
-    uint32_t cldiv = (mck / (2 * 100000)) - 3;
-    uint32_t ckdiv = 0;
-    while (cldiv > 255) { cldiv >>= 1; ckdiv++; }
 
-    TWI0_CWGR =
-        TWI0_CWGR_CLDIV(cldiv) |
-        TWI0_CWGR_CHDIV(cldiv) |
-        TWI0_CWGR_CKDIV(ckdiv);
+    // turn on TWI1 (port multiplexing)
+    PIOB_ABSR &= ~(PIOB_ABSR_P12 | PIOB_ABSR_P13);
+    PIOB_PDR = PIOB_PDR_P12 | PIOB_PDR_P13;
+
 
     unsigned char init_sequence[] = {
         0x21, // internal system clock enable
         0xA0, // row output pin set
         0xE0, // dimming set
-        0x81, // blinking set
+        0x81 // blinking set
     };
 
-    // Modified initialization loop with retries
-    for (unsigned int i = 0; i < sizeof(init_sequence); i++) {
-        int retries = 10;
-        while (!matrix_write(init_sequence + i, 1) && retries-- > 0) {
-            // Add small delay between retries
-            for (volatile int j = 0; j < 1000; j++);
-        }
-        if (retries <= 0) {
-            // Handle initialization error (e.g., set an error flag)
-            break;
-        }
-    }
+    for (unsigned int i = 0; i < sizeof(init_sequence); i++)
+        while (!matrix_write(init_sequence + i, 1));
 
-    // Initialize display with empty buffer
-    for (int retries = 10; retries > 0; retries--) {
-        if (matrix_write(buffer, sizeof(buffer))) {
-            break;
-        }
-        for (volatile int j = 0; j < 1000; j++); // Delay between retries
-    }
+    while (!matrix_write(buffer, sizeof(buffer)));
+
+    
+    
+    unsigned char clear[17] = {0};
+    clear[0] = 0x00;
+    for (int i = 1; i < 17; i++)
+        clear[i] = 0x00;
+    matrix_write(clear, sizeof(clear));
 }
 
 void matrix_loop(void)
 {
-    //AUFGABE 3
 
-    /*
-     // vider l'écran
-    buffer[0] = 0x00;
-    for (int i = 1; i < sizeof(buffer); i++)
-        buffer[i] = 0;
-
-    // choisir une colonne selon ton numéro
-    int col = LAB_NUMBER % 8;
-
-    // allumer toute la colonne "col"
-    for (int y = 0; y < 8; y++) {
-        int idx = 1 + y * 2;   // adresse HT16K33
-        buffer[idx] |= (1 << col);
-    }
-
-    // envoyer à la matrice
-    matrix_write(buffer, sizeof(buffer));
-   // matrix_distance(value.sonic.distance - value.goal);
-
-   */
-
-
-   if (state.sonic) {
+     if (state.sonic) {
         matrix_distance(value.sonic.distance - value.goal);
-    } else {
-        // fallback: afficher numéro PC
-        buffer[0] = 0x00;
-        for (int i = 1; i < sizeof(buffer); i++)
-            buffer[i] = 0;
+    }
+    else{
+    unsigned char buffer[17] = {0};
+    buffer[0] = 0x00;  // adresse de départ RAM du HT16K33
 
-        int col = LAB_NUMBER % 8;
+    // Modèle du chiffre "5"
+    const uint8_t digit5[8] = {
+        0xFF, 0x80, 0xFE,  0x01,  0x01,  0xFE,  0x00,  0x00   
+    };
 
-        for (int y = 0; y < 8; y++) {
-            int idx = 1 + y * 2;
-            buffer[idx] |= (1 << col);
+    // Copier le motif dans le buffer de la matrice
+    for (int y = 0; y < 8; y++) {
+        for (int x = 0; x < 8; x++) {
+            if (digit5[y] & (1 << (7 - x))) {
+                int idx = 1 + x * 2;        // chaque colonne devient une "ligne mémoire"
+                buffer[idx] |= (1 << y); // orientation vers le haut
+            }
         }
+    }
+    // Envoyer à la matrice via DMA
 
         matrix_write(buffer, sizeof(buffer));
+
     }
+
 }
