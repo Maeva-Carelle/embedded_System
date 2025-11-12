@@ -72,12 +72,12 @@ static bool matrix_distance(int dist)
     unsigned char buffer[17] = {0};
     buffer[0] = 0x00;
 
-    // 🧮 1. Calcul du "niveau" d'affichage (1 LED / 5 cm)
+    // Calcul du "niveau" d'affichage (1 LED / 5 cm)
     int level = dist / 5;       // 5 cm par niveau
     if (level > 8) level = 8;
     if (level < 0) level = 0;
 
-    // 🟩 2. Remplir la matrice selon la distance
+    // Remplir la matrice selon la distance
     //     → affiche une barre verticale à gauche
     for (int y = 0; y < level; y++) {
         for (int x = 0; x < 8; x++) {
@@ -86,7 +86,7 @@ static bool matrix_distance(int dist)
         }
     }
 
-    // 📨 3. Envoyer le buffer à la matrice
+    // Envoyer le buffer à la matrice
     matrix_write(buffer, sizeof(buffer));
 
     return true;
@@ -99,6 +99,7 @@ void matrix_init(void)
      // --- Initialisation TWI (obligatoire avant l'init de la matrice) ---
     PMC_PCER0 = (1u << 23);   // activer horloge TWI1
     PIOB_OER = PIOB_OER_P12 | PIOB_OER_P13;
+    // optional: line 103 104
     PIOB_SODR = PIOB_OER_P13;
     PIOB_CODR = PIOB_OER_P12;
     PIOB_PER = PIOB_OER_P12 | PIOB_OER_P13;
@@ -152,7 +153,7 @@ void matrix_loop(void)
 {
 
      if (state.sonic) {
-        matrix_distance(value.sonic.distance - value.goal);
+        matrix_distance(20);
     }
     else{
     unsigned char buffer[17] = {0};
