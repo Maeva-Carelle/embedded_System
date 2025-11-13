@@ -62,7 +62,7 @@ static bool matrix_write(const unsigned char *content, unsigned int n)
     return true;
 }
 
-static bool matrix_distance(int dist)
+bool matrix_distance(int dist)
 {
     if (!matrix_ready())
         return false;

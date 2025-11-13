@@ -14,12 +14,12 @@
       "include",
       "-c",
       "-o",
-      "build/matrix.o",
-      "src/matrix.c"
+      "build/sonic.o",
+      "src/sonic.c"
     ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/matrix.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/matrix.o"
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/sonic.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/sonic.o"
   },
   {
     "arguments": [
@@ -39,9 +39,9 @@
       "build/main.o",
       "src/main.c"
     ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/matrix.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/matrix.o"
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/main.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/main.o"
   },
   {
     "arguments": [
@@ -58,100 +58,12 @@
       "include",
       "-c",
       "-o",
-      "build/start.o",
-      "src/start.c"
+      "build/matrix.o",
+      "src/matrix.c"
     ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/start.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/start.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/exception.o",
-      "src/exception.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/exception.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/exception.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/serial.o",
-      "src/serial.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/serial.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/serial.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/clock.o",
-      "src/clock.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/clock.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/clock.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/sonic.o",
-      "src/sonic.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/sonic.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/sonic.o"
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
   },
   {
     "arguments": [
@@ -171,141 +83,9 @@
       "build/led.o",
       "src/led.c"
     ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/led.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/led.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/drive.o",
-      "src/drive.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/drive.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/drive.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/memory.o",
-      "src/memory.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/memory.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/memory.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/snprintf.o",
-      "src/snprintf.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/snprintf.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/snprintf.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/main.o",
-      "src/main.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/main.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/main.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/state.o",
-      "src/state.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/state.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/state.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/menu.o",
-      "src/menu.c"
-    ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/menu.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/menu.o"
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/led.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/led.o"
   },
   {
     "arguments": [
@@ -325,8 +105,30 @@
       "build/motion.o",
       "src/motion.c"
     ],
-    "directory": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system",
-    "file": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/src/motion.c",
-    "output": "/home/stmawandj/ESWS2025/DUE/ws2025/embedded_system/build/motion.o"
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/motion.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/motion.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/drive.o",
+      "src/drive.c"
+    ],
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
   }
 ]

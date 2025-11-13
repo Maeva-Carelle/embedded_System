@@ -14,9 +14,12 @@
  */
 
 #pragma once
+#include <stdbool.h>
 
 // initialization steps for led matrix
 void matrix_init(void);
 
 // loop for regular tasks for led matrix
 void matrix_loop(void);
+
+bool matrix_distance(int distance_m);
