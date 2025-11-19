@@ -39,50 +39,53 @@ static inline void trigger_disable(void)
 static void trigger_init(void)
 {
     // Configure TIOB7 as output (Trigger)
-    PMC_PCER0 = (1 << 19);     // Enable clock for TC0 (Channel 8)
-    PIOC_PDR = PIOB_PDR_P29;        // Disable PIO control → Peripheral
-    PIOC_ABSR |= PIOB_ABSR_P29;     // Select peripheral B → TIOB7
+    PMC_PCER1= (1<<(34-32));     // Enable clock for TC2
+    PIOC_PDR = PIOC_PDR_P29;        // Disable PIO control → Peripheral
+    PIOC_ABSR |= PIOC_ABSR_P29;     // Select peripheral B → TIOB7
 
      // Configuration du canal TC0 Channel 2 (TIOA8/TIOB7)
-    TC0_CCR2 = TC0_CCR2_CLKDIS;    // Désactiver le compteur
-    TC0_IDR2 = 0xFFFFFFFF;       // Désactiver toutes les interruptions
-    TC0_CMR2 = TC0_CMR0_TCCLKS_TIMER_CLOCK1   // Horloge = MCK/2
-             | TC0_CMR1_WAVE                  // Mode onde
-             | TC0_CMR1_WAVSEL_UP_RC          // Compte jusqu’à RC
-             | TC0_CMR2_ACPA_SET | TC0_CMR2_ACPC_CLEAR; // TIOB se met à 1 sur RA et revient à 0 sur RC
+    TC2->TC_CHANNEL[1].TC_CCR= TC_CCR_CLKDIS;    // Désactiver le compteur
+    TC2_IDR2 = 0xFFFFFFFF;       // Désactiver toutes les interruptions
+    TC2_CMR2 = TC2_CMR0_TCCLKS_TIMER_CLOCK1   // Horloge = MCK/2
+             | TC2_CMR1_WAVE                  // Mode onde
+             | TC2_CMR1_WAVSEL_UP_RC          // Compte jusqu’à RC
+             | TC2_CMR2_ACPA_SET | TC2_CMR2_ACPC_CLEAR; // TIOB se met à 1 sur RA et revient à 0 sur RC
 
     // Calcul de la fréquence et de la largeur d'impulsion (10 µs)
-    TC0_RC2 = (84000000 / 2 / TRIGGER_FREQUENCY);
-    TC0_RA2 = (TC0_RC2 / 100000);  // 10 µs (ajuste si besoin selon ton horloge)
+    TC2_RC2 = (84000000 / 2 / TRIGGER_FREQUENCY);
+    TC2_RA2 = (TC2_RC2 / 100000);  // 10 µs (ajuste si besoin selon ton horloge)
 
-    TC0_CCR2 = TC0_CCR2_CLKEN | TC0_CCR0_SWTRG; // Activer et démarrer
+    TC2_CCR2 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG; // Activer et démarrer
     // TODO
 }
 
 static void echo_init(void)
 {
-    PMC_PCER0 = (1 << 19);  // Enable clock for TC8
-    PIOC_PDR = PIOB_PDR_P22;            // Disable PIO → Peripheral
-    PIOC_ABSR &= ~PIOB_ABSR_P22;        // Peripheral A → TIOA8
+    PMC_PCER0 = (1u<< 35);  // Enable clock for TC8
+    PIOC_PDR = PIOC_PDR_P22;            // Disable PIO → Peripheral
+    PIOC_ABSR &= ~PIOC_ABSR_P22;        // Peripheral A → TIOA8
 
-     // Mettre le TC en mode capture
-    TC0_CCR2 = TC0_CCR2_CLKDIS;
-    TC0_IDR2 = 0xFFFFFFFF;
-    TC0_CMR2 = TC0_CMR2_TCCLKS_TIMER_CLOCK1   // Horloge = MCK/2
-             | TC0_CMR2_ABETRG                // Utilise TIOA comme trigger
-             | TC0_CMR2_LDRA_RISING           // Capture RA sur front montant
-             | TC0_CMR2_LDRB_FALLING
-             | TC0_CMR2_CPCTRG;  // Capture RB sur front descendant
+    // Mettre le TC en mode capture
+    TC2_CCR2 = TC2_CCR2_CLKDIS;
+    TC2_IDR2 = 0xFFFFFFFF;
+    TC2_CMR2 = TC2_CMR2_TCCLKS_TIMER_CLOCK1   // Horloge = MCK/2
+             | TC2_CMR2_ABETRG                // Utilise TIOA comme trigger
+             | TC2_CMR2_LDRA_RISING           // Capture RA sur front montant
+             | TC2_CMR2_LDRB_FALLING
+             | TC2_CMR2_CPCTRG;  // Capture RB sur front descendant
+
+             
+
 
              //Aufgabe 3 mit interrupt
 
              // Activer interruption sur RB (quand front descendant capturé)
-    TC0_IER2 = TC0_IER0_LDRBS;
+    TC2_IER2 = TC2_IER0_LDRBS;
 
     //  Activer l’interruption NVIC correspondante
     NVIC->ISER[1] = (1 << (35 - 32));  // « Interrupt Set-enable Register »
 
-    TC0_CCR2 = TC0_CCR2_CLKEN | TC0_CCR2_SWTRG; // Démarre la capture
+    TC2_CCR2 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG; // Démarre la capture
     // TODO
 }
 
@@ -103,12 +106,12 @@ static void trigger_loop(void)
 static void echo_loop(void)
 {
      
-    uint32_t status = TC0_SR2;
+    uint32_t status = TC2_SR2;
 
-    if (status & TC0_SR2_LDRBS) { // both RA & RB captured
-        uint32_t ra = TC0_RA2;
-        uint32_t rb = TC0_RB2;
-        uint32_t ticks = (rb > ra) ? (rb - ra) : (TC0_RC2 - ra + rb);
+    if (status & TC2_SR2_LDRBS) { // both RA & RB captured
+        uint32_t ra = TC2_RA2;
+        uint32_t rb = TC2_RB2;
+        uint32_t ticks = (rb > ra) ? (rb - ra) : (TC2_RC2 - ra + rb);
 
         float period = 1.0f / (84000000 / 2.0f); // TIMER_CLOCK1
         float time_s = ticks * period;
@@ -124,12 +127,12 @@ static void echo_loop(void)
 
 void TC8_Handler(void)
 {
-    uint32_t status = TC0_SR2;  // Lire le Status Register (efface le flag)
+    uint32_t status = TC2_SR2;  // Lire le Status Register (efface le flag)
     
-    if (status & TC0_SR2_LDRBS) {
-        uint32_t ra = TC0_RA2;
-        uint32_t rb = TC0_RB2;
-        uint32_t ticks = (rb > ra) ? (rb - ra) : (TC0_RC2 - ra + rb);
+    if (status & TC2_SR2_LDRBS) {
+        uint32_t ra = TC2_RA2;
+        uint32_t rb = TC2_RB2;
+        uint32_t ticks = (rb > ra) ? (rb - ra) : (TC2_RC2 - ra + rb);
 
         float period = 1.0f / (84000000 / 2.0f); // TIMER_CLOCK1 = MCK/2
         float time_s = ticks * period;
@@ -151,7 +154,7 @@ void sonic_loop(void)
  if (state.sonic == SONIC_STATE_ON)
     {
         // convertir la distance en cm (state.sonic_distance est en m)
-        int dist_cm = (int)(value.sonic.distance * 1000);
+        int dist_cm = (int)(value.sonic.distance * 100.0f);
 
         // afficher sur la matrice
         matrix_distance(dist_cm);
