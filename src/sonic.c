@@ -111,6 +111,7 @@ static void trigger_loop(void)
         trigger_enable();
 }
 
+// für Aufgabe 2 
 static void echo_loop(void)
 {
      
@@ -132,7 +133,7 @@ static void echo_loop(void)
    // TODO
 }
 
-
+// für Aufgabe 3
 void TC8_Handler(void)
 {
     uint32_t status = TC2_SR2;  // Lire le Status Register (efface le flag)
@@ -157,7 +158,7 @@ void sonic_loop(void)
 {
     trigger_loop();
     //version polling
-    echo_loop();//pas besoin pour le aufgabe 3
+    //echo_loop();//pas besoin pour le aufgabe 3
 
  if (state.sonic == SONIC_STATE_ON)
     {
