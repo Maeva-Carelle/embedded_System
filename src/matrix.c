@@ -62,6 +62,61 @@ static bool matrix_write(const unsigned char *content, unsigned int n)
     return true;
 }
 
+// Lösung mit Ziffern anzeigen auf der matrix
+
+bool matrix_distance(int dist)
+{
+    if (!matrix_ready())
+        return false;
+
+    unsigned char buffer[17] = {0};
+    buffer[0] = 0x00; // Adresse de départ pour le HT16K33
+
+    // Convertir la distance en cm
+    int dist_cm = dist / 10; // si dist est en mm
+    if (dist_cm > 99) dist_cm = 99;
+    if (dist_cm < 0)  dist_cm = 0;
+
+    // Extraire les deux chiffres
+    int tens = dist_cm / 10;
+    int ones = dist_cm % 10;
+
+    // Table des chiffres (8x8 police simplifiée)
+    const uint8_t digits[10][4] = {
+        {0x3E,0x22,0x22,0x3E}, // 0
+        {0x00,0x00,0x00,0x3E}, // 1
+        {0x3A,0x2A,0x2A,0x2E}, // 2
+        {0x22,0x2A,0x2A,0x3E}, // 3
+        {0x0E,0x08,0x08,0x3E}, // 4
+        {0x2E,0x2A,0x2A,0x3A}, // 5
+        {0x3E,0x2A,0x2A,0x3A}, // 6
+        {0x02,0x02,0x02,0x3E}, // 7
+        {0x3E,0x2A,0x2A,0x3E}, // 8
+        {0x2E,0x2A,0x2A,0x3E}  // 9
+    };
+
+    // Effacer la matrice
+    for (int i = 1; i < 17; i++) buffer[i] = 0x00;
+
+    // Afficher le chiffre des dizaines (colonnes 0–3)
+    for (int x = 0; x < 4; x++) {
+        int idx = 1 + x * 2;
+        buffer[idx] = digits[tens][x];
+    }
+
+    // Afficher le chiffre des unités (colonnes 4–7)
+    for (int x = 0; x < 4; x++) {
+        int idx = 1 + (x + 4) * 2;
+        buffer[idx] = digits[ones][x];
+    }
+
+    // Envoyer à la matrice
+    matrix_write(buffer, sizeof(buffer));
+    return true;
+}
+
+// Lösung mit 5cm pro pixel
+/*
 bool matrix_distance(int dist)
 {
     if (!matrix_ready())
@@ -71,8 +126,7 @@ bool matrix_distance(int dist)
     unsigned char buffer[17] = {0};
     buffer[0] = 0x00;
 
-
-    int pixels = dist / 10;
+    int pixels = dist / 50;
     if(pixels > 64){
         pixels = 64;
     }
@@ -91,7 +145,7 @@ bool matrix_distance(int dist)
 
     return true;
 }
-
+*/
 
 void matrix_init(void)
 {
@@ -162,7 +216,7 @@ void matrix_loop(void)
 
     // Modèle du chiffre "5"
     const uint8_t digit5[8] = {
-        0xFF, 0x80, 0xFE,  0x01,  0x01,  0xFE,  0x00,  0x00   
+        0xF0, 0x80, 0xF0,  0x10,  0x10,  0xF0,  0x00,  0x00   
     };
 
     // Copier le motif dans le buffer de la matrice
