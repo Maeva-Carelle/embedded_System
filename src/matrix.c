@@ -73,7 +73,7 @@ bool matrix_distance(int dist)
     buffer[0] = 0x00;
 
     // Calcul du "niveau" d'affichage (1 LED / 5 cm)
-    int level = dist / 5;       // 5 cm par niveau
+    int level = dist / 100;       // 5 cm par niveau
     if (level > 8) level = 8;
     if (level < 0) level = 0;
 
@@ -86,6 +86,11 @@ bool matrix_distance(int dist)
         }
     }
 
+    /*for (int x = 0; x < level; x++) {
+            int idx = 1 + x * 2;  // chaque colonne = registre de la RAM du HT16K33
+            buffer[idx] |= 0xFF;
+        }
+*/
     // Envoyer le buffer à la matrice
     matrix_write(buffer, sizeof(buffer));
 
@@ -152,8 +157,9 @@ void matrix_init(void)
 void matrix_loop(void)
 {
 
-     if (state.sonic) {
-        matrix_distance(20);
+     if (state.sonic && value.sonic.new) {
+        matrix_distance(value.sonic.distance -value.goal);
+        //value.sonic.new=false;
     }
     else{
     unsigned char buffer[17] = {0};
