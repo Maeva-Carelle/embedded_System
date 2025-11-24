@@ -165,7 +165,7 @@ void sonic_loop(void)
         //int dist_cm = (int)(value.sonic.distance *1000);
 
         // afficher sur la matrice
-        matrix_distance(value.sonic.distance *1000);
+        matrix_distance(value.sonic.distance);
         
     }
     else

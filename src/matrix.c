@@ -67,31 +67,26 @@ bool matrix_distance(int dist)
     if (!matrix_ready())
         return false;
 
-    //TODO: pixel display sonic.value.distance where is defined 
 
     unsigned char buffer[17] = {0};
     buffer[0] = 0x00;
 
-    // Calcul du "niveau" d'affichage (1 LED / 5 cm)
-    int level = dist / 100;       // 5 cm par niveau
-    if (level > 8) level = 8;
-    if (level < 0) level = 0;
 
-    // Remplir la matrice selon la distance
-    //     → affiche une barre verticale à gauche
-    for (int y = 0; y < level; y++) {
-        for (int x = 0; x < 8; x++) {
-            int idx = 1 + x * 2;  // chaque colonne = registre de la RAM du HT16K33
-            buffer[idx] |= (1 << y);
-        }
+    int pixels = dist / 10;
+    if(pixels > 64){
+        pixels = 64;
+    }
+    if(pixels < 0 ){
+        pixels = 0;
+    }
+        
+    for(int i= 0; i < pixels;i++){
+        int xi = i % 8;
+        int yi = i / 8;
+        int idx = 1 + xi * 2;
+        buffer[idx] |= (1 << yi);    
     }
 
-    /*for (int x = 0; x < level; x++) {
-            int idx = 1 + x * 2;  // chaque colonne = registre de la RAM du HT16K33
-            buffer[idx] |= 0xFF;
-        }
-*/
-    // Envoyer le buffer à la matrice
     matrix_write(buffer, sizeof(buffer));
 
     return true;
