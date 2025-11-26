@@ -62,33 +62,90 @@ static bool matrix_write(const unsigned char *content, unsigned int n)
     return true;
 }
 
-static bool matrix_distance(int dist)
+// Lösung mit Ziffern anzeigen auf der matrix
+
+bool matrix_distance(int dist)
 {
     if (!matrix_ready())
         return false;
 
-    // Clear the buffer
-    memset(buffer, 0, sizeof(buffer));
-    buffer[0] = 0x00;  // Start address for display RAM
+    unsigned char buffer[17] = {0};
+    buffer[0] = 0x00; // Adresse de départ pour le HT16K33
 
-    // Convert distance to a level (0-8)
-    int level = (dist + 2) / 5;  // Each level represents ~5cm
-    if (level < 0) level = 0;
-    if (level > 8) level = 8;
+    // Convertir la distance en cm
+    int dist_cm = dist / 10; // si dist est en mm
+    if (dist_cm > 99) dist_cm = 99;
+    if (dist_cm < 0)  dist_cm = 0;
 
-    // Fill the buffer based on the distance level
-    for (int x = 0; x < level; x++) {
-        for (int y = 0; y < 8; y++) {
-            // Each column is represented by two bytes (for two displays)
-            // We'll use the first display (even indices)
-            int idx = 1 + y * 2;
-            buffer[idx] |= (1 << x);  // Set the bit for this column
-        }
+    // Extraire les deux chiffres
+    int tens = dist_cm / 10;
+    int ones = dist_cm % 10;
+
+    // Table des chiffres (8x8 police simplifiée)
+    const uint8_t digits[10][4] = {
+        {0x3E,0x22,0x22,0x3E}, // 0
+        {0x00,0x00,0x00,0x3E}, // 1
+        {0x3A,0x2A,0x2A,0x2E}, // 2
+        {0x22,0x2A,0x2A,0x3E}, // 3
+        {0x0E,0x08,0x08,0x3E}, // 4
+        {0x2E,0x2A,0x2A,0x3A}, // 5
+        {0x3E,0x2A,0x2A,0x3A}, // 6
+        {0x02,0x02,0x02,0x3E}, // 7
+        {0x3E,0x2A,0x2A,0x3E}, // 8
+        {0x2E,0x2A,0x2A,0x3E}  // 9
+    };
+
+    // Effacer la matrice
+    for (int i = 1; i < 17; i++) buffer[i] = 0x00;
+
+    // Afficher le chiffre des dizaines (colonnes 0–3)
+    for (int x = 0; x < 4; x++) {
+        int idx = 1 + x * 2;
+        buffer[idx] = digits[tens][x];
     }
 
-    return matrix_write(buffer, sizeof(buffer));
+    // Afficher le chiffre des unités (colonnes 4–7)
+    for (int x = 0; x < 4; x++) {
+        int idx = 1 + (x + 4) * 2;
+        buffer[idx] = digits[ones][x];
+    }
+
+    // Envoyer à la matrice
+    matrix_write(buffer, sizeof(buffer));
+    return true;
 }
 
+// Lösung mit 5cm pro pixel
+/*
+bool matrix_distance(int dist)
+{
+    if (!matrix_ready())
+        return false;
+
+
+    unsigned char buffer[17] = {0};
+    buffer[0] = 0x00;
+
+    int pixels = dist / 50;
+    if(pixels > 64){
+        pixels = 64;
+    }
+    if(pixels < 0 ){
+        pixels = 0;
+    }
+        
+    for(int i= 0; i < pixels;i++){
+        int xi = i % 8;
+        int yi = i / 8;
+        int idx = 1 + xi * 2;
+        buffer[idx] |= (1 << yi);    
+    }
+
+    matrix_write(buffer, sizeof(buffer));
+
+    return true;
+}
+*/
 
 void matrix_init(void)
 {
@@ -96,6 +153,7 @@ void matrix_init(void)
      // --- Initialisation TWI (obligatoire avant l'init de la matrice) ---
     PMC_PCER0 = (1u << 23);   // activer horloge TWI1
     PIOB_OER = PIOB_OER_P12 | PIOB_OER_P13;
+    // optional: line 103 104
     PIOB_SODR = PIOB_OER_P13;
     PIOB_CODR = PIOB_OER_P12;
     PIOB_PER = PIOB_OER_P12 | PIOB_OER_P13;
@@ -148,8 +206,9 @@ void matrix_init(void)
 void matrix_loop(void)
 {
 
-     if (state.sonic) {
-        matrix_distance(value.sonic.distance - value.goal);
+     if (state.sonic && value.sonic.new) {
+        matrix_distance(value.sonic.distance -value.goal);
+        //value.sonic.new=false;
     }
     else{
     unsigned char buffer[17] = {0};
@@ -157,7 +216,7 @@ void matrix_loop(void)
 
     // Modèle du chiffre "5"
     const uint8_t digit5[8] = {
-        0xFF, 0x80, 0xFE,  0x01,  0x01,  0xFE,  0x00,  0x00   
+        0xF0, 0x80, 0xF0,  0x10,  0x10,  0xF0,  0x00,  0x00   
     };
 
     // Copier le motif dans le buffer de la matrice
