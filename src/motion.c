@@ -17,6 +17,10 @@
 #include <motion.h>
 #include <state.h>
 
+#define DIST_TARGET 150
+#define TOLERANCE 20
+#define SPEED_MAX 60
+
 void motion_loop(void)
 {
     // static struct Sample last_sample;
