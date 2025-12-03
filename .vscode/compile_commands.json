@@ -36,12 +36,12 @@
       "include",
       "-c",
       "-o",
-      "build/matrix.o",
-      "src/matrix.c"
+      "build/sonic.o",
+      "src/sonic.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/sonic.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/sonic.o"
   },
   {
     "arguments": [
@@ -58,11 +58,11 @@
       "include",
       "-c",
       "-o",
-      "build/sonic.o",
-      "src/sonic.c"
+      "build/matrix.o",
+      "src/matrix.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/sonic.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/sonic.o"
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
   }
 ]
