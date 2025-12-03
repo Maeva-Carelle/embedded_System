@@ -65,7 +65,7 @@ void drive_loop()
     {
         PIOC_PER = PIOC_PER_P25;
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;  // IN1 = 0, IN2 = 0
-        TC2_RA0 = 0;   
+        TC2_RA2 = 0;   
     }
 
      /* 2) Direction + vitesse depuis value.goal (-100..100) */
@@ -87,20 +87,20 @@ void drive_loop()
 
         // Duty cycle: |speed| % de RC
         {
-            unsigned int rc = TC2_RC0 ? TC2_RC0 : 1;   // éviter div/0
+            unsigned int rc = TC2_RC2 ? TC2_RC2 : 1;   // éviter div/0
             unsigned int duty = (unsigned int)(( (speed < 0 ? -speed : speed) * rc) / 100u);
-            TC2_RA0 = duty;
+            TC2_RA2 = duty;
         }
     }
     // TODO
 
     if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
     {
-        value.motion =  100. * TC2_RA0 / TC2_RC0;
+        value.motion =  100. * TC2_RA2 / TC2_RC2;
     }
     else if ((PIOC_ODSR & PIOC_ODSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
     {
-        value.motion = -100. * TC2_RA0 / TC2_RC0;
+        value.motion = -100. * TC2_RA2 / TC2_RC2;
     }
     else
     {

@@ -28,7 +28,7 @@ void motion_loop(void)
     {
         // TODO
         // last_sample = value.sonic;
-         value.sonic.new = false;  // distance consommée
+        value.sonic.new = false;  // distance consommée
 
         int distance = value.sonic.distance; // en mm
         int error = DIST_TARGET - distance;
