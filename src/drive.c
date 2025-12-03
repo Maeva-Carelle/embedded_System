@@ -53,18 +53,45 @@ void drive_init()
     TC2_CCR2 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG;
 
 }
-
 void drive_loop()
 {
     if (state.motion == MOTION_STATE_ON)
     {
         PIOC_PDR = PIOC_PDR_P25;
+        
+        
     }
     else
     {
         PIOC_PER = PIOC_PER_P25;
+        PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;  // IN1 = 0, IN2 = 0
+        TC2_RA0 = 0;   
     }
 
+     /* 2) Direction + vitesse depuis value.goal (-100..100) */
+    {
+        int speed = value.goal;             // consigne en %
+        if (speed > 100)  speed = 100;
+        if (speed < -100) speed = -100;
+
+        // Direction: avant (IN1=0, IN2=1) / arrière (IN1=1, IN2=0) / stop (0,0)
+        if (speed > 0) {
+            PIOC_CODR = PIOC_CODR_P23;
+            PIOC_SODR = PIOC_SODR_P24;
+        } else if (speed < 0) {
+            PIOC_SODR = PIOC_SODR_P23;
+            PIOC_CODR = PIOC_CODR_P24;
+        } else {
+            PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
+        }
+
+        // Duty cycle: |speed| % de RC
+        {
+            unsigned int rc = TC2_RC0 ? TC2_RC0 : 1;   // éviter div/0
+            unsigned int duty = (unsigned int)(( (speed < 0 ? -speed : speed) * rc) / 100u);
+            TC2_RA0 = duty;
+        }
+    }
     // TODO
 
     if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
