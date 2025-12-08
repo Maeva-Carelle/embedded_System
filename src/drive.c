@@ -36,41 +36,44 @@ void drive_init()
     PIOC_ABSR |= PIOC_ABSR_P25;
 
     // Enable clock for Timer Counter 2 (TC2)
-    PMC_PCER1 = (1 << (35 % 32));
+    PMC_PCER1 = (1 << (33 % 32));
 
     // Configure TC2 Channel 2 for waveform mode (PWM)
-     
-    TC2_CMR0 = TC2_CMR2_TCCLKS_TIMER_CLOCK1| TC2_CMR2_WAVE | TC2_CMR2_WAVSEL_UP_RC | TC2_CMR2_ACPA_SET | TC2_CMR2_ACPC_CLEAR;
+     TC2_CCR0 = TC2_CCR0_CLKDIS;
+    TC2_CMR0 = TC2_CMR2_TCCLKS_TIMER_CLOCK1| TC2_CMR2_WAVE | TC2_CMR2_WAVSEL_UP_RC | TC2_CMR2_ACPA_CLEAR | TC2_CMR2_ACPC_SET;
 
     // Set PWM frequency (e.g., to ~1kHz from 84MHz master clock with 2 prescaler)
-    uint32_t pmw = 100; // 1hz
+    uint32_t pmw = 100; // 100hz
      uint32_t mck = 84000000 / 2;
    
-    TC2_RC2 = mck/pmw;
-    TC2_RA2 = 0;    // Set duty cycle to 0 initially
+    TC2_RC0 = MCK2/pmw;
+    TC2_RA0 = MCK2/pmw/2;    // Set duty cycle to 0 initially
 
     // Enable the timer clock and start the counter
-    TC2_CCR2 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG;
+    TC2_CCR0 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG;
+
+    PIOC_PER = PIOC_PER_P25;
+    PIOC_OER = PIOC_PER_P25;
+    PIOC_CODR = PIOC_PER_P25;
 
 }
 void drive_loop()
 {
     if (state.motion == MOTION_STATE_ON)
     {
-        PIOC_PDR = PIOC_PDR_P25;
-        
-        
+ 
+     PIOC_PDR = PIOC_PDR_P25;
+
     }
     else
     {
-        PIOC_PER = PIOC_PER_P25;
+       PIOC_PER = PIOC_PER_P25;
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;  // IN1 = 0, IN2 = 0
-        TC2_RA2 = 0;   
     }
 
      /* 2) Direction + vitesse depuis value.goal (-100..100) */
     {
-        int speed = value.goal;             // consigne en %
+        int speed = value.motion;             // consigne en %
         if (speed > 100)  speed = 100;
         if (speed < -100) speed = -100;
 
@@ -87,20 +90,20 @@ void drive_loop()
 
         // Duty cycle: |speed| % de RC
         {
-            unsigned int rc = TC2_RC2 ? TC2_RC2 : 1;   // éviter div/0
+            unsigned int rc = TC2_RC0 ? TC2_RC0 : 1;   // éviter div/0
             unsigned int duty = (unsigned int)(( (speed < 0 ? -speed : speed) * rc) / 100u);
-            TC2_RA2 = duty;
+            TC2_RA0 = duty;
         }
     }
     // TODO
 
     if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
     {
-        value.motion =  100. * TC2_RA2 / TC2_RC2;
+        value.motion =  100. * TC2_RA0 / TC2_RC0;
     }
     else if ((PIOC_ODSR & PIOC_ODSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
     {
-        value.motion = -100. * TC2_RA2 / TC2_RC2;
+        value.motion = -100. * TC2_RA0 / TC2_RC0;
     }
     else
     {

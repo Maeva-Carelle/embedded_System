@@ -185,7 +185,7 @@ void matrix_init(void)
     unsigned char init_sequence[] = {
         0x21, // internal system clock enable
         0xA0, // row output pin set
-        0xE0, // dimming set
+        0xEF, // dimming set
         0x81 // blinking set
     };
 

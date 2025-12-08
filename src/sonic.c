@@ -126,7 +126,7 @@ static void echo_loop(void)
         float time_s = ticks * period;
         float distance_m = (SONIC_SPEED * time_s) / 2.0f;
 
-        value.sonic.distance = (unsigned int) (distance_m *1000); // save in global state
+        value.sonic.distance =  (int) (distance_m *1000); // save in global state
         value.sonic.new = true;
            
     }
@@ -147,7 +147,7 @@ void TC8_Handler(void)
         float time_s = ticks * period;
         float distance_m = (SONIC_SPEED * time_s) / 2.0f;
 
-        value.sonic.distance = (unsigned int) (distance_m*1000); // save in global state
+        value.sonic.distance =  (int) (distance_m*1000); // save in global state
         value.sonic.new = true;
 
     }

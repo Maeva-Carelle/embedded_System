@@ -63,7 +63,7 @@ struct State
     enum LedState led;
     enum MotionState motion;
     enum SonicState sonic;
-    unsigned int goal;
+    int goal;
     enum DebugState debug;
 };
 
@@ -100,7 +100,7 @@ struct Value {
     bool led;
     double motion;
     struct Sample sonic;
-    unsigned int goal;
+    int goal;
     struct Debug debug;
 };
 

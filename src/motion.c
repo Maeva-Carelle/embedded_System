@@ -17,9 +17,13 @@
 #include <motion.h>
 #include <state.h>
 
-#define DIST_TARGET 150
+
 #define TOLERANCE 20
-#define SPEED_MAX 60
+#define SPEED_MAX 100
+#define SPEED_MIN -100
+
+static float integral = 0.0f;
+static struct Sample last_sample;
 
 void motion_loop(void)
 {
@@ -30,21 +34,44 @@ void motion_loop(void)
         // last_sample = value.sonic;
         value.sonic.new = false;  // distance consommée
 
-        int distance = value.sonic.distance; // en mm
-        int error = DIST_TARGET - distance;
+        float distance = value.sonic.distance; // en mm
+        float error = value.goal - distance;
 
-        int command = 0;
+        float P = KP * error;
+
+        float dt = (float) ((int)value.sonic.time - (int)last_sample.time);
+        
+        if(dt < 0){
+            dt = 1;
+        }
+
+        integral += error * dt;
+        float I = KI * integral;
+
+        float d = (error - ((float)last_sample.distance - (float)value.goal)) / dt;
+        float D  = KD * d;
+
+        float control = P + I + D;
+
+
+
 
         // Si trop loin → avancer (positive)
-        if (error > TOLERANCE)
-            command = SPEED_MAX;
+        if (control > SPEED_MAX)
+            control = SPEED_MAX;
         // Si trop proche → reculer (negative)
-        else if (error < -TOLERANCE)
-            command = -SPEED_MAX;
+        else if (control < SPEED_MIN)
+            control = -SPEED_MIN;
         // Si dans la zone → stop
-        else
-            command = 0;
 
-        value.goal = command;  // commande moteur
+
+        if(error < TOLERANCE && error > -TOLERANCE){
+            control= 0;
+        }
+
+        last_sample = value.sonic;
+
+        value.motion = control;
+
     }
 }
