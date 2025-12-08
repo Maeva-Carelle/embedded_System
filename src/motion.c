@@ -16,40 +16,81 @@
 #include <constants.h>
 #include <motion.h>
 #include <state.h>
+#include <sam.h>
+#include <math.h>
 
-#define TARGET_DISTANCE_CM 15  // 15cm target distance
-#define MIN_DISTANCE_CM 10     // 10cm minimum distance (stop)
-#define SPEED_MAX 60           // Maximum speed (0-100)
+#define MIN_SPEED 0.1
+#define MAX_SPEED 1.0
+
+void set_speed(float speed)
+{  
+    
+        PIOC_PER = PIOC_PER_P25;
+        bool forward = speed > 0;
+        bool stop = speed == 0;
+
+        if (stop)
+        {   
+            PIOC->CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
+            return;
+        }
+
+        if (forward)
+        {
+            PIOC->CODR = PIOC_CODR_P23;
+            PIOC->SODR = PIOC_SODR_P24;
+        }
+        else
+        {
+            PIOC->SODR = PIOC_SODR_P23;
+            PIOC->CODR = PIOC_CODR_P24;
+            speed = speed * (-1.0f);
+        }
+        TC2_RA0 = TC2_RC0 * speed;
+
+    if (state.motion == MOTION_STATE_ON)
+    {
+        PIOC_PDR = PIOC_PDR_P25;
+    }
+    
+}
+
+static struct Sample last_sample;
 
 void motion_loop(void)
 {
-    // static struct Sample last_sample;
+    
     if (value.sonic.new)
     {
-        // TODO
-        // last_sample = value.sonic;
-        value.sonic.new = false;  // distance consommée
+        float p = (float) ((int)value.sonic.distance - (int)value.goal);
+        float dt = (float) ((int)value.sonic.time - (int)last_sample.time);
+        float d = (p - ((float)last_sample.distance - (float)value.goal)) / dt;
+        value.debug.i = dt;
 
-        int distance_mm = value.sonic.distance;
-        float distance_cm = distance_mm / 10.0f;  // Convert mm to cm
-        
-        int command = 0;
-        
-        if (distance_cm > TARGET_DISTANCE_CM) {
-            // Far away - full speed
-            command = SPEED_MAX;
-        } 
-        else if (distance_cm > MIN_DISTANCE_CM) {
-            // In deceleration zone - scale speed based on distance
-            float range = TARGET_DISTANCE_CM - MIN_DISTANCE_CM;
-            float position_in_range = (distance_cm - MIN_DISTANCE_CM) / range;
-            command = (int)(SPEED_MAX * position_in_range);
-            
-            // Ensure minimum speed to keep moving
-            if (command < 20) command = 20;
+        value.debug.p = p;
+        value.debug.d = d;
+
+        float speed = 0;
+
+        float control = KP * p + KD * d;
+        value.debug.pid = control;
+
+        if (control > MAX_SPEED)
+            control = MAX_SPEED;
+        if (control < -MAX_SPEED)
+            control = -MAX_SPEED;
+        if ((control < 0 ? -control : control) < MIN_SPEED)
+        {
+            speed = 0;
         }
-        // else (distance_cm <= MIN_DISTANCE_CM) - command remains 0
-
-        value.goal = command;  // commande moteur
-    }
+        else
+        {
+            speed = control;
+        }
+        value.debug.i = speed;
+        //speed = -speed;
+        value.sonic.new = false;
+        last_sample = value.sonic;
+        set_speed(speed);
+    }
 }
