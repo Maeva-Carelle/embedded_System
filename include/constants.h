@@ -19,6 +19,6 @@
 #define USART1_BAUDRATE 115200
 
 // PID factors
-#define KP 0.001
-#define KI 0
-#define KD 1
+#define KP 0.8
+#define KI 0.002
+#define KD 0.9

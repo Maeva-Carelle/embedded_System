@@ -44,7 +44,7 @@ void drive_init()
 
     // Set PWM frequency (e.g., to ~1kHz from 84MHz master clock with 2 prescaler)
     uint32_t pmw = 100; // 100hz
-     uint32_t mck = 84000000 / 2;
+     //uint32_t mck = 84000000 / 2;
    
     TC2_RC0 = MCK2/pmw;
     TC2_RA0 = MCK2/pmw /2;    // Set duty cycle to 0 initially
@@ -61,7 +61,7 @@ void drive_loop()
 {
      if (state.motion != MOTION_STATE_ON)
     {
-                PIOC_PER = PIOC_PER_P25;
+        PIOC_PER = PIOC_PER_P25;
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
 
     }
@@ -70,7 +70,30 @@ void drive_loop()
         PIOC_PDR = PIOC_PDR_P25;
     }
 
+    float cmd= value.motion;
+ if (cmd> 0)
+    {
+        PIOC_CODR = PIOC_CODR_P23;
+        PIOC_SODR = PIOC_SODR_P24;
+    }
+    else if (cmd< 0)
+    {
+        PIOC_SODR = PIOC_SODR_P23;
+        PIOC_CODR = PIOC_CODR_P24;
+        cmd = -cmd;  // vitesse positive après inversion direction
+    }
+    else
+    {
+        PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
+        TC2_RA0 = 0;
+        //value.motion = 0;
+        return;
+    }
 
+    // 2)  PWM (vitesse réelle)
+    float duty = (cmd/ 100.0f) * (float)TC2_RC0;
+    TC2_RA0 = (unsigned int)duty;
+/*
     double motion = 100. * TC2_RA0 / TC2_RC0;
     if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
     {
@@ -78,11 +101,11 @@ void drive_loop()
     }
     else if ((PIOC_ODSR & PIOC_ODSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
     {
-        value.motion = -1 * motion;
+        value.motion = -motion;
     }
     else
     {
         value.motion = 0;
     }
-
+*/
 }

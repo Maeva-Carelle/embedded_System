@@ -25,7 +25,8 @@
 #define SPEED_MIN -100
 
 static float integral = 0.0f;
-static struct Sample last_sample;
+static struct Sample last_sample = {0,0,false};
+
 
 void motion_loop(void)
 {
@@ -36,7 +37,7 @@ void motion_loop(void)
 
     float distance = value.sonic.distance;   // mm
     float setpoint = value.goal;             // mm
-    float error = setpoint - distance;
+    float error = distance - setpoint;
 
     float dt = (float)((int)value.sonic.time - (int)last_sample.time);
     if (dt <= 0) dt = 1;
@@ -47,11 +48,14 @@ void motion_loop(void)
     integral += error * dt;
     float I = KI * integral;
 
-    float derivative = (error - (last_sample.distance - value.goal)) / dt;
-    float D = KD * derivative;
+float prev_error= (float)last_sample.distance - setpoint;
+
+
+    //float derivative = (error - (last_sample.distance - value.goal)) / dt;
+    float D = KD * (error-prev_error) / dt;
 
     float control = P + I + D;
-    value.debug.pid = control;
+    //value.debug.pid = control;
 
     // Limites
     if (control > SPEED_MAX) control = SPEED_MAX;
@@ -62,8 +66,9 @@ void motion_loop(void)
         control = 0;
 
     // Sauvegarde pour le derivative
-    last_sample = value.sonic;
+    //last_sample = value.sonic;
 
+/*
     // 1) Direction
     if (control > 0)
     {
@@ -88,6 +93,8 @@ void motion_loop(void)
     float duty = (control / 100.0f) * (float)TC2_RC0;
     TC2_RA0 = (unsigned int)duty;
 
+    */
     // 3) sauvegarder la vitesse dans value.motion pour affichage
     value.motion = control;
+    last_sample = value.sonic;
 }
