@@ -47,7 +47,7 @@ void drive_init()
      uint32_t mck = 84000000 / 2;
    
     TC2_RC0 = MCK2/pmw;
-    TC2_RA0 = MCK2/pmw *0.2;    // Set duty cycle to 0 initially
+    TC2_RA0 = MCK2/pmw /2;    // Set duty cycle to 0 initially
 
     // Enable the timer clock and start the counter
     TC2_CCR0 = TC2_CCR2_CLKEN | TC2_CCR2_SWTRG;
@@ -61,10 +61,13 @@ void drive_loop()
 {
      if (state.motion != MOTION_STATE_ON)
     {
+                PIOC_PER = PIOC_PER_P25;
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
-        TC2_RA0=0;
-         return ; 
 
+    }
+    else{
+
+        PIOC_PDR = PIOC_PDR_P25;
     }
 
 

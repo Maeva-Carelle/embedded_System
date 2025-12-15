@@ -14,12 +14,12 @@
       "include",
       "-c",
       "-o",
-      "build/motion.o",
-      "src/motion.c"
+      "build/drive.o",
+      "src/drive.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/motion.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/motion.o"
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
   },
   {
     "arguments": [
@@ -36,11 +36,11 @@
       "include",
       "-c",
       "-o",
-      "build/drive.o",
-      "src/drive.c"
+      "build/motion.o",
+      "src/motion.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/motion.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/motion.o"
   }
 ]
