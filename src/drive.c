@@ -71,42 +71,13 @@ void drive_loop()
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;  // IN1 = 0, IN2 = 0
     }
 
-     /* 2) Direction + vitesse depuis value.goal (-100..100) */
-    {
-        int speed = value.motion;             // consigne en %
-        if (speed > 100)  speed = 100;
-        if (speed < -100) speed = -100;
+    // Calcul vitesse affichée
+    float duty = 100.0f * (float)TC2_RA0 / (float)TC2_RC0;
 
-        // Direction: avant (IN1=0, IN2=1) / arrière (IN1=1, IN2=0) / stop (0,0)
-        if (speed > 0) {
-            PIOC_CODR = PIOC_CODR_P23;
-            PIOC_SODR = PIOC_SODR_P24;
-        } else if (speed < 0) {
-            PIOC_SODR = PIOC_SODR_P23;
-            PIOC_CODR = PIOC_CODR_P24;
-        } else {
-            PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
-        }
-
-        // Duty cycle: |speed| % de RC
-        {
-            unsigned int rc = TC2_RC0 ? TC2_RC0 : 1;   // éviter div/0
-            unsigned int duty = (unsigned int)(( (speed < 0 ? -speed : speed) * rc) / 100u);
-            TC2_RA0 = duty;
-        }
-    }
-    // TODO
-
-    if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
-    {
-        value.motion =  100. * TC2_RA0 / TC2_RC0;
-    }
-    else if ((PIOC_ODSR & PIOC_ODSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
-    {
-        value.motion = -100. * TC2_RA0 / TC2_RC0;
-    }
+    if ((PIOC_ODSR & PIOC_PDSR_P24) && !(PIOC_ODSR & PIOC_PDSR_P23))
+        value.motion = duty;      // forward
+    else if ((PIOC_ODSR & PIOC_PDSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
+        value.motion = -duty;     // reverse
     else
-    {
         value.motion = 0;
-    }
 }

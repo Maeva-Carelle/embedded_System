@@ -27,51 +27,65 @@ static struct Sample last_sample;
 
 void motion_loop(void)
 {
-    // static struct Sample last_sample;
-    if (value.sonic.new)
+    if (!value.sonic.new)
+        return;
+
+    value.sonic.new = false;
+
+    float distance = value.sonic.distance;   // mm
+    float setpoint = value.goal;             // mm
+    float error = setpoint - distance;
+
+    float dt = (float)((int)value.sonic.time - (int)last_sample.time);
+    if (dt <= 0) dt = 1;
+
+    // --- PID ---
+    float P = KP * error;
+
+    integral += error * dt;
+    float I = KI * integral;
+
+    float derivative = (error - (last_sample.distance - last_sample.goal)) / dt;
+    float D = KD * derivative;
+
+    float control = P + I + D;
+
+    // Limites
+    if (control > MAX_CMD) control = MAX_CMD;
+    if (control < MIN_CMD) control = MIN_CMD;
+
+    // Zone morte (near setpoint)
+    if (error < TOLERANCE && error > -TOLERANCE)
+        control = 0;
+
+    // Sauvegarde pour le derivative
+    last_sample = value.sonic;
+
+    // ===  Appliquer la COMMANDE moteur ===
+    // 1) Direction
+    if (control > 0)
     {
-        // TODO
-        // last_sample = value.sonic;
-        value.sonic.new = false;  // distance consommée
-
-        float distance = value.sonic.distance; // en mm
-        float error = value.goal - distance;
-
-        float P = KP * error;
-
-        float dt = (float) ((int)value.sonic.time - (int)last_sample.time);
-        
-        if(dt < 0){
-            dt = 1;
-        }
-
-        integral += error * dt;
-        float I = KI * integral;
-
-        float d = (error - ((float)last_sample.distance - (float)value.goal)) / dt;
-        float D  = KD * d;
-
-        float control = P + I + D;
-
-
-
-
-        // Si trop loin → avancer (positive)
-        if (control > SPEED_MAX)
-            control = SPEED_MAX;
-        // Si trop proche → reculer (negative)
-        else if (control < SPEED_MIN)
-            control = -SPEED_MIN;
-        // Si dans la zone → stop
-
-
-        if(error < TOLERANCE && error > -TOLERANCE){
-            control= 0;
-        }
-
-        last_sample = value.sonic;
-
-        value.motion = control;
-
+        PIOC->CODR = PIOC_CODR_P23;
+        PIOC->SODR = PIOC_SODR_P24;
     }
+    else if (control < 0)
+    {
+        PIOC->SODR = PIOC_SODR_P23;
+        PIOC->CODR = PIOC_CODR_P24;
+        control = -control;  // vitesse positive après inversion direction
+    }
+    else
+    {
+        PIOC->CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
+        TC2_RA0 = 0;
+        value.motion = 0;
+        return;
+    }
+
+    // 2)  PWM (vitesse réelle)
+    float duty = (control / 100.0f) * (float)TC2_RC0;
+    TC2_RA0 = (unsigned int)duty;
+
+    // 3) sauvegarder la vitesse dans value.motion pour affichage
+    value.motion = control;
 }
