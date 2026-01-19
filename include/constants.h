@@ -22,3 +22,11 @@
 #define KP 0.8
 #define KI 0.002
 #define KD 0.9
+
+/* 
+These were the last values used as we were presenting our code and testing different PID values
+// PID factors
+#define KP 2
+#define KI 0.012
+#define KD 0.9
+*/

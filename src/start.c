@@ -41,15 +41,7 @@ static void EFC0_Command(unsigned int command, unsigned int arg)
     while (!(EFC0_FSR & EFC0_FSR_FRDY))
     {
     }
-    // Ignore errors for now ...
-    // if (EFC0_FSR & EFC0_FSR_FLOCKE)
-    //     while (1)
-    //     {
-    //     }
-    // if (EFC0_FSR & EFC0_FSR_FCMDE)
-    //     while (1)
-    //     {
-    //     }
+
 }
 
 __attribute__((noreturn, naked)) void _start(void)

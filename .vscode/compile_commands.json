@@ -14,12 +14,12 @@
       "include",
       "-c",
       "-o",
-      "build/drive.o",
-      "src/drive.c"
+      "build/start.o",
+      "src/start.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/start.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/start.o"
   },
   {
     "arguments": [
@@ -168,72 +168,6 @@
       "include",
       "-c",
       "-o",
-      "build/motion.o",
-      "src/motion.c"
-    ],
-    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/motion.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/motion.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/start.o",
-      "src/start.c"
-    ],
-    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/start.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/start.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/exception.o",
-      "src/exception.c"
-    ],
-    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/exception.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/exception.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
       "build/led.o",
       "src/led.c"
     ],
@@ -256,11 +190,77 @@
       "include",
       "-c",
       "-o",
+      "build/motion.o",
+      "src/motion.c"
+    ],
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/motion.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/motion.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/drive.o",
+      "src/drive.c"
+    ],
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
       "build/matrix.o",
       "src/matrix.c"
     ],
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
     "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
     "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
+      "build/exception.o",
+      "src/exception.c"
+    ],
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/exception.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/exception.o"
   }
 ]

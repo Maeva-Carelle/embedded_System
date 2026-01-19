@@ -30,7 +30,7 @@ void drive_init()
     PIOC_SODR = PIOC_SODR_P23 | PIOC_SODR_P24; // Set both pins high initially (brake)
 
 
-    //  Configure ENA (PIOC25) for PWM output ---
+    //  Configure ENA (PIOC25) for PWM output
     // Disable PIO control for pin 25 and select Peripheral B (TIOA8)
     PIOC_PDR = PIOC_PDR_P25;
     PIOC_ABSR |= PIOC_ABSR_P25;
@@ -42,9 +42,8 @@ void drive_init()
      TC2_CCR0 = TC2_CCR0_CLKDIS;
     TC2_CMR0 = TC2_CMR2_TCCLKS_TIMER_CLOCK1| TC2_CMR2_WAVE | TC2_CMR2_WAVSEL_UP_RC | TC2_CMR2_ACPA_CLEAR | TC2_CMR2_ACPC_SET;
 
-    // Set PWM frequency (e.g., to ~1kHz from 84MHz master clock with 2 prescaler)
+    // Set PWM frequency
     uint32_t pmw = 100; // 100hz
-     //uint32_t mck = 84000000 / 2;
    
     TC2_RC0 = MCK2/pmw;
     TC2_RA0 = MCK2/pmw /2;    // Set duty cycle to 0 initially
@@ -80,32 +79,15 @@ void drive_loop()
     {
         PIOC_SODR = PIOC_SODR_P23;
         PIOC_CODR = PIOC_CODR_P24;
-        cmd = -cmd;  // vitesse positive après inversion direction
+        cmd = -cmd;  
     }
     else
     {
         PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
         TC2_RA0 = 0;
-        //value.motion = 0;
         return;
     }
 
-    // 2)  PWM (vitesse réelle)
     float duty = (cmd/ 100.0f) * (float)TC2_RC0;
     TC2_RA0 = (unsigned int)duty;
-/*
-    double motion = 100. * TC2_RA0 / TC2_RC0;
-    if (!(PIOC_ODSR & PIOC_PDSR_P23) && (PIOC_ODSR & PIOC_PDSR_P24))
-    {
-        value.motion = motion;
-    }
-    else if ((PIOC_ODSR & PIOC_ODSR_P23) && !(PIOC_ODSR & PIOC_PDSR_P24))
-    {
-        value.motion = -motion;
-    }
-    else
-    {
-        value.motion = 0;
-    }
-*/
 }

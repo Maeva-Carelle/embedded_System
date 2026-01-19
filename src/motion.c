@@ -55,46 +55,12 @@ float prev_error= (float)last_sample.distance - setpoint;
     float D = KD * (error-prev_error) / dt;
 
     float control = P + I + D;
-    //value.debug.pid = control;
-
-    // Limites
     if (control > SPEED_MAX) control = SPEED_MAX;
     if (control < SPEED_MIN) control = SPEED_MIN;
 
-    // Zone morte (near setpoint)
     if (error < TOLERANCE && error > -TOLERANCE)
         control = 0;
 
-    // Sauvegarde pour le derivative
-    //last_sample = value.sonic;
-
-/*
-    // 1) Direction
-    if (control > 0)
-    {
-        PIOC_CODR = PIOC_CODR_P23;
-        PIOC_SODR = PIOC_SODR_P24;
-    }
-    else if (control < 0)
-    {
-        PIOC_SODR = PIOC_SODR_P23;
-        PIOC_CODR = PIOC_CODR_P24;
-        control = -control;  // vitesse positive après inversion direction
-    }
-    else
-    {
-        PIOC_CODR = PIOC_CODR_P23 | PIOC_CODR_P24;
-        TC2_RA0 = 0;
-        value.motion = 0;
-        return;
-    }
-
-    // 2)  PWM (vitesse réelle)
-    float duty = (control / 100.0f) * (float)TC2_RC0;
-    TC2_RA0 = (unsigned int)duty;
-
-    */
-    // 3) sauvegarder la vitesse dans value.motion pour affichage
     value.motion = control;
     last_sample = value.sonic;
 }
