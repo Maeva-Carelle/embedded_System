@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "OpenOCD",
+            "command": "openocd -f interface/cmsis-dap.cfg -f target/at91sam3ax_8x.cfg -c 'gdb_port 3334; tcl_port 6667; telnet_port 4445; cmsis_dap_vid_pid 0x2e8a 0xffff; adapter speed 5000'",
+            "type": "shell",
+            "args": [],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "bear --output .vscode/compile_commands.json --append -- make",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "clear": true
+            },
+            "group": "build"
+        },
+        {
+            "label": "Minicom (ACM0)",
+            "type": "shell",
+            "command": "minicom -D /dev/ttyACM0",
+            "problemMatcher": [],
+        },
+          {
+            "label": "Minicom (ACM1)",
+            "type": "shell",
+            "command": "minicom -D /dev/ttyACM1",
+            "problemMatcher": [],
+        }
+    ]
+}

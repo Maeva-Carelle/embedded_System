@@ -1,0 +1,50 @@
+{
+    "configurations": [
+        {
+            "name": "Debug (local)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/main.elf",
+            "cwd": "${workspaceRoot}",
+            "internalConsoleOptions": "neverOpen",
+            "useExtendedRemote": true,
+            "targetArchitecture": "arm",
+            "MIMode": "gdb",
+            "miDebuggerServerAddress": "localhost:3334",
+            "miDebuggerPath": "arm-none-eabi-gdb",
+            "svdPath": "${workspaceFolder}/ATSAM3X8E.svd",
+            "postRemoteConnectCommands": [
+                {
+                    "text": "monitor soft_reset_halt"
+                },
+                {
+                    "text": "load"
+                }
+            ],
+            "preLaunchTask": "Build"
+        },
+        {
+            "name": "Debug (remote)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/main.elf",
+            "cwd": "${workspaceRoot}",
+            "internalConsoleOptions": "neverOpen",
+            "useExtendedRemote": true,
+            "targetArchitecture": "arm",
+            "MIMode": "gdb",
+            "miDebuggerServerAddress": "10.42.0.1:3333",
+            "miDebuggerPath": "arm-none-eabi-gdb",
+            "svdPath": "${workspaceFolder}/ATSAM3X8E.svd",
+            "postRemoteConnectCommands": [
+                {
+                    "text": "monitor soft_reset_halt"
+                },
+                {
+                    "text": "load"
+                }
+            ],
+            "preLaunchTask": "Build"
+        }
+    ]
+}
