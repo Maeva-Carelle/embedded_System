@@ -134,7 +134,7 @@ bool matrix_distance(int dist)
 */
 
 void matrix_init(void)
-{    }
+{  
 
 
     PMC_PCER0 = (1u << 23);   

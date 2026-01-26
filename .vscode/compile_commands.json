@@ -14,6 +14,28 @@
       "include",
       "-c",
       "-o",
+      "build/matrix.o",
+      "src/matrix.c"
+    ],
+    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
+    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
+    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/arm-none-eabi-gcc",
+      "-g",
+      "-O0",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-ffreestanding",
+      "-flto",
+      "-Wall",
+      "-mcpu=cortex-m3",
+      "-I",
+      "include",
+      "-c",
+      "-o",
       "build/start.o",
       "src/start.c"
     ],
@@ -218,28 +240,6 @@
     "directory": "/home/stiomitta/Embedded Systems/embedded_system",
     "file": "/home/stiomitta/Embedded Systems/embedded_system/src/drive.c",
     "output": "/home/stiomitta/Embedded Systems/embedded_system/build/drive.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/arm-none-eabi-gcc",
-      "-g",
-      "-O0",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-ffreestanding",
-      "-flto",
-      "-Wall",
-      "-mcpu=cortex-m3",
-      "-I",
-      "include",
-      "-c",
-      "-o",
-      "build/matrix.o",
-      "src/matrix.c"
-    ],
-    "directory": "/home/stiomitta/Embedded Systems/embedded_system",
-    "file": "/home/stiomitta/Embedded Systems/embedded_system/src/matrix.c",
-    "output": "/home/stiomitta/Embedded Systems/embedded_system/build/matrix.o"
   },
   {
     "arguments": [
